@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connecting material settings and per-draw values to the shader that uses them.">
+  <meta name="description" content="Avatar’s Java materials group shader inputs by what they control, from the shape of a cloud to the width of a water highlight.">
   <title>Java shader and uniform system · John Atkins</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
   
@@ -21,14 +21,25 @@
     </nav>
   </header>
   <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
-    <article style="--swatch:#dfbd94"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Java shader and uniform system</h1><p class="lead">Connecting material settings and per-draw values to the shader that uses them.</p><div class="tags"><span class="tag">Java</span><span class="tag">Minecraft rendering</span><span class="tag">Uniform binding</span></div></header>
-    <section class="section detail"><h2>Passing an effect into GLSL</h2><p>The Java side groups uniforms by purpose. The fire material composes shared groups for mesh deformation, surface style, Fresnel and dissolve. These groups resolve named inputs against the active Minecraft shader instance.</p><p>After material defaults are applied, the fire draw updates the flow axis, mesh origin and blend. It binds scene depth for soft intersections and disables the depth fade when the draw has no depth texture.</p><ol class="flow"><li><strong>Material defaults</strong><span>Set the shared surface and deformation parameters.</span></li><li><strong>Draw inputs</strong><span>Apply flow, blend, origin and the scene-depth sampler.</span></li><li><strong>GLSL stage</strong><span>Read the bound values while shading this mesh.</span></li></ol></section>
-    <section class="section detail" data-capture hidden>
-      <h2>Material controls in use</h2>
-      <figure><video controls muted loop playsinline preload="none" aria-label="Material controls in use"></video><figcaption>Material controls in use · <a href="../../assets/projects/uniform-system/material-controls.mp4">Open recording</a></figcaption></figure>
-      <details hidden><summary>Planned recording · local preview</summary><p>Change one Java-side material parameter and capture the resulting draw.</p><p>Drop the finished clip at <code>assets/projects/uniform-system/material-controls.mp4</code>.</p></details>
+    <article style="--swatch:#dfbd94"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Java shader and uniform system</h1><p class="lead">Avatar’s Java materials group shader inputs by what they control, from the shape of a cloud to the width of a water highlight.</p><div class="tags"><span class="tag">Java</span><span class="tag">Minecraft rendering</span><span class="tag">Uniform binding</span></div></header>
+    <section class="section detail">
+      <h2>Material and draw controls</h2>
+      <dl class="study-list">
+        <div><dt>Cloud shape and density</dt><dd>On the stylised-air branch, <code>CloudReliefLimit</code> caps how far the billows can lift the shell. <code>CloudDensityWeights</code> balances the broad billows, finer tufts and wisps that determine cloud opacity.</dd></div>
+        <div><dt>Band palette</dt><dd>The style group binds up to eight RGBA colours or a sampled gradient. Relative widths control how much of the core-to-rim range each colour occupies. <code>BandSoftness</code> controls how gradually neighbouring colours meet.</dd></div>
+        <div><dt>Scroll and flow</dt><dd>The UV scroll group exposes texture scale, starting offset and speed on each axis. The style group separately controls how fast its noise travels along and across the effect’s flow axis.</dd></div>
+        <div><dt>Deformation</dt><dd><code>WaveStrength</code> sets the wave displacement. The second noise layer has its own strength, scale and speed. A direction override lets a material push vertices in a fixed direction across the mesh.</dd></div>
+        <div><dt>View and scene depth</dt><dd>Minecraft supplies the model-view and projection matrices for view construction. For fire, the Java draw also binds scene depth and supplies the inverse projection matrix so intersections with the scene can fade softly.</dd></div>
+        <div><dt>Dissolve</dt><dd>Progress moves the breakup threshold, softness feathers it, and flow moves the sampled noise. Fire uses the soft opacity controls from the shared dissolve group.</dd></div>
+        <div><dt>Rim and pixel treatment</dt><dd>The water preset sets <code>FresnelPower</code> to 3.25. Raising it narrows the highlight towards the silhouette. Pixel size, dither mode and dither strength are independent controls for the final surface.</dd></div>
+      </dl>
     </section>
-    <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
+    <section class="section detail" data-capture hidden>
+      <h2>Water rim power comparison</h2>
+      <figure><video controls muted loop playsinline preload="none" aria-label="Water rim power comparison"></video><figcaption>Water rim power comparison · <a href="../../assets/projects/glsl-library/fresnel-sweep.mp4">Open recording</a></figcaption></figure>
+      <details hidden><summary>Planned recording · local preview</summary><p>Optional shared clip for both engineering pages. Compare two labelled water rim power settings with the same camera, shape and lighting.</p><p>Drop the finished clip at <code>assets/projects/glsl-library/fresnel-sweep.mp4</code>.</p></details>
+    </section>
+    <section class="section detail"><h2>Project context</h2><p>The renderer selects a shader, applies its material preset, then binds textures and values specific to the current draw. The <a href="../glsl-library/index.html">GLSL library</a> turns those inputs into the visible surface.</p><p>The elemental renderer is part of the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>.</p></section>
     <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#f6aa80" href="../../projects/fire/index.html"><span><strong>Fire rendering</strong><small>A moving flame with an emissive rim and a dissolving edge.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#d0b1e3" href="../../projects/glsl-library/index.html"><span><strong>Modular GLSL library</strong><small>Shared shader functions for surface colour, opacity and motion.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#b6b8ed" href="../../projects/procedural-meshes/index.html"><span><strong>Procedural mesh construction</strong><small>Turning a sampled density field into a surface that can change shape during play.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
   <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
 </body>

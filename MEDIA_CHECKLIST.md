@@ -13,7 +13,7 @@ Additional COMP4610 outputs available locally include dark field, deep sea, saku
 
 ## Record next
 
-Use the existing filenames below. A short gameplay loop with a steady camera is enough for a first pass. Keep the full-resolution master outside the site.
+Start with one 6–10 second gameplay shot each for fire, water and air. Keep the camera steady and leave a beat before and after the action. Add a second angle when it reveals something the first hides. For geometry or parameter comparisons, keep the shape, lighting and camera matched. Keep the full-resolution master outside the site.
 
 | Showcase | File to drop into the site | Suggested shot |
 | --- | --- | --- |
@@ -22,8 +22,13 @@ Use the existing filenames below. A short gameplay loop with a steady camera is 
 | [Air Gust in motion](projects/air/index.html) | `assets/projects/air/air-gust.mp4` | Capture one gust against a background that leaves the winding strokes visible. |
 | [Density, wireframe and shaded mesh](projects/procedural-meshes/index.html) | `assets/projects/procedural-meshes/surface-stages.mp4` | Record the same shape and camera across the available debug views. |
 | [Trail cross-sections](projects/trails/index.html) | `assets/projects/trails/trail-shapes.mp4` | Compare a round trail with a sheet along the same path. |
-| [Fresnel power sweep](projects/glsl-library/index.html) | `assets/projects/glsl-library/fresnel-sweep.mp4` | Sweep rim power on one fixed camera and material. |
-| [Material controls in use](projects/uniform-system/index.html) | `assets/projects/uniform-system/material-controls.mp4` | Change one Java-side material parameter and capture the resulting draw. |
+| Optional shared clip for the [GLSL library](projects/glsl-library/index.html) and [Java uniforms](projects/uniform-system/index.html) | `assets/projects/glsl-library/fresnel-sweep.mp4` | Compare two labelled water Fresnel power values from a fixed view. A cut between takes works. Both pages use this file. |
+
+## Mesh figures and follow-up capture
+
+The procedural mesh page draws on three local AV3 revisions. `f8e94f3b` changes the density point stride from 16 to 4 bytes. `b10df57a` changes the triangle output stride from 96 to 48 bytes. `c1f85960` records 451 FPS during active remeshing without a paired baseline. The 6 December 2026 client log records three compute warm-ups per backend on an RTX 4070 Laptop GPU.
+
+For a gameplay comparison, repeat the same water formation at a fixed camera, effect size, grid resolution and render distance on both revisions. Record GPU, backend, grid dimensions, triangle count and output bytes. Time from rebuild request to mesh availability separately from frame rate. Report the median and 95th percentile across repeated builds, then repeat at a second resolution.
 
 ## Details for the next editing pass
 

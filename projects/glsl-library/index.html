@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shared shader functions for surface colour, opacity and motion.">
+  <meta name="description" content="The shader library behind Avatar’s elemental effects shapes mesh silhouettes, moves colour across surfaces and breaks up their edges.">
   <title>Modular GLSL library · John Atkins</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
   
@@ -21,14 +21,25 @@
     </nav>
   </header>
   <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
-    <article style="--swatch:#d0b1e3"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Modular GLSL library</h1><p class="lead">Shared shader functions for surface colour, opacity and motion.</p><div class="tags"><span class="tag">GLSL includes</span><span class="tag">Material design</span></div></header>
-    <section class="section detail"><h2>One rim function, several materials</h2><p>The Fresnel helper takes a normal, a view direction and a power. It normalises the vectors, measures their alignment and raises the inverse facing term to that power. Higher powers concentrate the response near grazing angles.</p><p>Fire and water both use the biased Fresnel weight to mix base and rim opacity. Air uses a helper that returns a complete rim-weighted colour and alpha. Other includes handle scrolling coordinates, triplanar noise sampling, edge dissolve and depth fading.</p><ol class="flow"><li><strong>Inputs</strong><span>Surface normal, view direction and exponent.</span></li><li><strong>Weight</strong><span>Convert facing into a scalar rim response.</span></li><li><strong>Composition</strong><span>Use the weight to blend opacity or add emission.</span></li></ol></section>
-    <section class="section detail" data-capture hidden>
-      <h2>Fresnel power sweep</h2>
-      <figure><video controls muted loop playsinline preload="none" aria-label="Fresnel power sweep"></video><figcaption>Fresnel power sweep · <a href="../../assets/projects/glsl-library/fresnel-sweep.mp4">Open recording</a></figcaption></figure>
-      <details hidden><summary>Planned recording · local preview</summary><p>Sweep rim power on one fixed camera and material.</p><p>Drop the finished clip at <code>assets/projects/glsl-library/fresnel-sweep.mp4</code>.</p></details>
+    <article style="--swatch:#d0b1e3"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Modular GLSL library</h1><p class="lead">The shader library behind Avatar’s elemental effects shapes mesh silhouettes, moves colour across surfaces and breaks up their edges.</p><div class="tags"><span class="tag">GLSL includes</span><span class="tag">Material design</span></div></header>
+    <section class="section detail">
+      <h2>Shader techniques</h2>
+      <dl class="study-list">
+        <div><dt>Cloud billows</dt><dd>On the stylised-air branch, the vertex shader lifts the cloud shell with a moving billow pattern. The fragment shader samples that same pattern for light and shadow, then mixes in smaller tufts and drifting wisps to vary opacity.</dd></div>
+        <div><dt>Style bands</dt><dd>Fire, water and air combine the surface’s angle to the camera with moving noise to select a colour band. A palette of one to eight colours runs from core to rim, with weighted widths and hard or softened boundaries.</dd></div>
+        <div><dt>Scrolling</dt><dd>The UV helper scales and offsets texture coordinates, then advances them along two axes over time. The banding shader has its own scroll in the direction of flow, so colour can travel along a surface while the mesh stays in place.</dd></div>
+        <div><dt>Vertex deformation</dt><dd>Wave and noise textures displace vertices along the surface normal or a chosen axis. Wide waves change the silhouette, while a second noise scale adds smaller irregularities.</dd></div>
+        <div><dt>View construction</dt><dd>A shared vertex helper turns a position and normal into the camera-relative values used downstream. Rim lighting reads the view direction, fog reads distance, and screen-space effects can use projected coordinates.</dd></div>
+        <div><dt>Dissolve</dt><dd>The fire material combines a scrolling noise sample with a progress threshold to soften and break up its outline. The library also offers separate masks for an intact body, a burning edge and ash.</dd></div>
+        <div><dt>Fresnel and dithering</dt><dd>Fresnel weights the rim by viewing angle. Water uses that weight for both emission and opacity. A separate pixel-grid helper can vary brightness or alpha coverage using an ordered pattern or stable noise.</dd></div>
+      </dl>
     </section>
-    <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
+    <section class="section detail" data-capture hidden>
+      <h2>Water rim power comparison</h2>
+      <figure><video controls muted loop playsinline preload="none" aria-label="Water rim power comparison"></video><figcaption>Water rim power comparison · <a href="../../assets/projects/glsl-library/fresnel-sweep.mp4">Open recording</a></figcaption></figure>
+      <details hidden><summary>Planned recording · local preview</summary><p>Optional shared clip for both engineering pages. Compare two labelled water rim power settings with the same camera, shape and lighting.</p><p>Drop the finished clip at <code>assets/projects/glsl-library/fresnel-sweep.mp4</code>.</p></details>
+    </section>
+    <section class="section detail"><h2>Project context</h2><p>The <a href="../uniform-system/index.html">Java uniform system</a> supplies these inputs to the shaders used by <a href="../fire/index.html">fire</a>, <a href="../water/index.html">water</a> and <a href="../air/index.html">air</a>.</p><p>The elemental renderer is part of the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>.</p></section>
     <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#f6aa80" href="../../projects/fire/index.html"><span><strong>Fire rendering</strong><small>A moving flame with an emissive rim and a dissolving edge.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Water rendering</strong><small>Balancing transparency and rim light on a moving body of water.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#c2d6c0" href="../../projects/air/index.html"><span><strong>Air rendering</strong><small>Winding strokes and soft cloud layers give air a visible direction.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
   <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
 </body>
