@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A moving flame with an emissive rim and a dissolving edge.">
+  <title>Fire rendering · John Atkins</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script defer src="../../assets/js/captures.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#mods">Minecraft mods</a>
+      <a href="../../about.html">About</a>
+      <a href="../../assets/documents/john-atkins-effects-resume.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
+    <article style="--swatch:#f6aa80"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Shaders and visual effects</p><h1>Fire rendering</h1><p class="lead">A moving flame with an emissive rim and a dissolving edge.</p><div class="tags"><span class="tag">GLSL</span><span class="tag">Emission</span><span class="tag">Dissolve</span></div></header>
+    <section class="section detail"><h2>Building the flame</h2><p>The material starts with the surface colour and adds emission to the body and rim separately. A view-dependent Fresnel term weights the rim, so the silhouette can stay bright as the camera turns.</p><p>The dissolve mask samples a scrolling noise texture. Its scale changes the size of the gaps, while flow direction and speed move the pattern across the surface. A depth fade softens contact with scene geometry when depth is available.</p><ol class="flow"><li><strong>Base surface</strong><span>Take the styled mesh colour.</span></li><li><strong>Light the rim</strong><span>Weight rim emission by viewing angle.</span></li><li><strong>Break the edge</strong><span>Use animated noise to vary opacity.</span></li></ol></section>
+    <section class="section detail" data-capture hidden>
+      <h2>Flame Stream in motion</h2>
+      <figure><video controls muted loop playsinline preload="none" aria-label="Flame Stream in motion"></video><figcaption>Flame Stream in motion · <a href="../../assets/projects/fire/flame-stream.mp4">Open recording</a></figcaption></figure>
+      <details hidden><summary>Planned recording · local preview</summary><p>Record a fixed-camera cast that includes ignition, travel and dissipation.</p><p>Drop the finished clip at <code>assets/projects/fire/flame-stream.mp4</code>.</p></details>
+    </section>
+    <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
+    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Water rendering</strong><small>Balancing transparency and rim light on a moving body of water.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#d0b1e3" href="../../projects/glsl-library/index.html"><span><strong>Modular GLSL library</strong><small>Shared shader functions for surface colour, opacity and motion.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#dfbd94" href="../../projects/uniform-system/index.html"><span><strong>Java shader and uniform system</strong><small>Connecting material settings and per-draw values to the shader that uses them.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
+  <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
+</body>
+</html>

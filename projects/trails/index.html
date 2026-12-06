@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shaping a trail over its lifetime, from a round wake to a thin sheet.">
+  <title>Dynamic trail rendering · John Atkins</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script defer src="../../assets/js/captures.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#mods">Minecraft mods</a>
+      <a href="../../about.html">About</a>
+      <a href="../../assets/documents/john-atkins-effects-resume.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
+    <article style="--swatch:#9ccac7"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Dynamic trail rendering</h1><p class="lead">Shaping a trail over its lifetime, from a round wake to a thin sheet.</p><div class="tags"><span class="tag">Signed distance fields</span><span class="tag">Java</span><span class="tag">GLSL</span></div></header>
+    <section class="section detail"><h2>Giving a path a cross-section</h2><p>A trail records path samples with a minimum spacing in blocks and a lifetime in ticks. Head and tail widths set the diameter at birth and expiry. Thickness curves can further vary the radius along the path.</p><p>The density shader handles round, square and sheet cross-sections. A sheet can stay aligned to world up or transport its width along the path. This changes how a ribbon turns around a bend.</p><ol class="flow"><li><strong>Sample</strong><span>Limit the spacing and number of path points.</span></li><li><strong>Shape</strong><span>Choose the cross-section, width and alignment.</span></li><li><strong>Age</strong><span>Narrow the trail as older samples approach expiry.</span></li></ol></section>
+    <section class="section detail" data-capture hidden>
+      <h2>Trail cross-sections</h2>
+      <figure><video controls muted loop playsinline preload="none" aria-label="Trail cross-sections"></video><figcaption>Trail cross-sections · <a href="../../assets/projects/trails/trail-shapes.mp4">Open recording</a></figcaption></figure>
+      <details hidden><summary>Planned recording · local preview</summary><p>Compare a round trail with a sheet along the same path.</p><p>Drop the finished clip at <code>assets/projects/trails/trail-shapes.mp4</code>.</p></details>
+    </section>
+    <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
+    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#c2d6c0" href="../../projects/air/index.html"><span><strong>Air rendering</strong><small>Winding strokes and soft cloud layers give air a visible direction.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#b6b8ed" href="../../projects/procedural-meshes/index.html"><span><strong>Procedural mesh construction</strong><small>Turning a sampled density field into a surface that can change shape during play.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Water rendering</strong><small>Balancing transparency and rim light on a moving body of water.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
+  <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
+</body>
+</html>

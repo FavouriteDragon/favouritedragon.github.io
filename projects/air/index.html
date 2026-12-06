@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Winding strokes and soft cloud layers give air a visible direction.">
+  <title>Air rendering · John Atkins</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script defer src="../../assets/js/captures.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#mods">Minecraft mods</a>
+      <a href="../../about.html">About</a>
+      <a href="../../assets/documents/john-atkins-effects-resume.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
+    <article style="--swatch:#c2d6c0"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Shaders and visual effects</p><h1>Air rendering</h1><p class="lead">Winding strokes and soft cloud layers give air a visible direction.</p><div class="tags"><span class="tag">GLSL</span><span class="tag">Procedural strokes</span><span class="tag">Cloud shading</span></div></header>
+    <section class="section detail"><h2>Drawing wind around a volume</h2><p>The air material can wind a stroke around a surface. The shader measures angle around the vertical axis, offsets the phase by height and scrolls it with time. Tapered breaks interrupt the winding line, leaving gaps that make its direction easier to read.</p><p>Turn count and stroke width change how closely the lines wrap. Scroll speed moves the pattern along the surface. A separate cloud blend lets the material combine those strokes with softer shading.</p><ol class="flow"><li><strong>Position</strong><span>Measure angle and height around the effect.</span></li><li><strong>Winding</strong><span>Offset the stroke phase by height and time.</span></li><li><strong>Taper</strong><span>Vary the width and interrupt the stroke.</span></li></ol></section>
+    <section class="section detail" data-capture hidden>
+      <h2>Air Gust in motion</h2>
+      <figure><video controls muted loop playsinline preload="none" aria-label="Air Gust in motion"></video><figcaption>Air Gust in motion · <a href="../../assets/projects/air/air-gust.mp4">Open recording</a></figcaption></figure>
+      <details hidden><summary>Planned recording · local preview</summary><p>Capture one gust against a background that leaves the winding strokes visible.</p><p>Drop the finished clip at <code>assets/projects/air/air-gust.mp4</code>.</p></details>
+    </section>
+    <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
+    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#9ccac7" href="../../projects/trails/index.html"><span><strong>Dynamic trail rendering</strong><small>Shaping a trail over its lifetime, from a round wake to a thin sheet.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#d0b1e3" href="../../projects/glsl-library/index.html"><span><strong>Modular GLSL library</strong><small>Shared shader functions for surface colour, opacity and motion.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#b6b8ed" href="../../projects/procedural-meshes/index.html"><span><strong>Procedural mesh construction</strong><small>Turning a sampled density field into a surface that can change shape during play.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
+  <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
+</body>
+</html>

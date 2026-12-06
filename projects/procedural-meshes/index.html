@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turning a sampled density field into a surface that can change shape during play.">
+  <title>Procedural mesh construction · John Atkins</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script defer src="../../assets/js/captures.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#mods">Minecraft mods</a>
+      <a href="../../about.html">About</a>
+      <a href="../../assets/documents/john-atkins-effects-resume.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
+    <article style="--swatch:#b6b8ed"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Procedural mesh construction</h1><p class="lead">Turning a sampled density field into a surface that can change shape during play.</p><div class="tags"><span class="tag">GPU meshing</span><span class="tag">Marching cubes</span><span class="tag">GLSL</span></div></header>
+    <section class="section detail"><h2>From values to vertices</h2><p>Each marching-cubes cell samples the density at its corners. Where the surface threshold falls between two corners, the renderer interpolates a vertex along the connecting edge. A cell’s corner configuration determines which vertices form triangles.</p><p>In the compute path, neighbouring invocations share a tile of density samples. A one-sample border supplies neighbours for central-difference normals. The geometry-shader path uses the shared marching-cell routines and produces output through transform feedback.</p><ol class="flow"><li><strong>Density field</strong><span>Sample the scalar field on a grid.</span></li><li><strong>Isosurface</strong><span>Interpolate crossings on cell edges.</span></li><li><strong>Shaded mesh</strong><span>Use surface normals when drawing the triangles.</span></li></ol></section>
+    <section class="section detail" data-capture hidden>
+      <h2>Density, wireframe and shaded mesh</h2>
+      <figure><video controls muted loop playsinline preload="none" aria-label="Density, wireframe and shaded mesh"></video><figcaption>Density, wireframe and shaded mesh · <a href="../../assets/projects/procedural-meshes/surface-stages.mp4">Open recording</a></figcaption></figure>
+      <details hidden><summary>Planned recording · local preview</summary><p>Record the same shape and camera across the available debug views.</p><p>Drop the finished clip at <code>assets/projects/procedural-meshes/surface-stages.mp4</code>.</p></details>
+    </section>
+    <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
+    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#9ccac7" href="../../projects/trails/index.html"><span><strong>Dynamic trail rendering</strong><small>Shaping a trail over its lifetime, from a round wake to a thin sheet.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Water rendering</strong><small>Balancing transparency and rim light on a moving body of water.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#dfbd94" href="../../projects/uniform-system/index.html"><span><strong>Java shader and uniform system</strong><small>Connecting material settings and per-draw values to the shader that uses them.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
+  <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
+</body>
+</html>

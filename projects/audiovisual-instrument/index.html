@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Playing sound by moving through clouds of coloured particles.">
+  <title>VR audiovisual instrument · John Atkins</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#mods">Minecraft mods</a>
+      <a href="../../about.html">About</a>
+      <a href="../../assets/documents/john-atkins-effects-resume.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
+    <article style="--swatch:#d1b4ef"><header class="project-head"><p class="meta">Creative computing and research</p><h1>VR audiovisual instrument</h1><p class="lead">Playing sound by moving through clouds of coloured particles.</p><div class="tags"><span class="tag">Honours research</span><span class="tag">Unreal Engine 5</span><span class="tag">Niagara</span><span class="tag">MetaSounds</span><span class="tag">Meta Quest 3</span></div></header>
+    <figure class="project-hero"><img src="../../assets/projects/audiovisual-instrument/sound-clouds.webp" alt="Multicoloured particle clusters over the reflective floor of the VR performance" width="868" height="642"><figcaption>Final performance · hue changes the pitch of a sound cloud (figure 6.1b).</figcaption></figure>
+    <div class="actions"><a class="button" href="https://www.youtube.com/watch?v=FkL-vK68pas">Watch the performance ↗</a></div>
+    <section class="section detail"><h2>Playing the instrument</h2><p>The left thumbstick selects a hue and moves the sound through a major pentatonic scale. Raising a hand increases amplitude. The right thumbstick shapes a band-pass filter, changing the tone as the particles move.</p>
+    <ol class="flow"><li><strong>Colour</strong><span>Hue selects pitch within the scale.</span></li><li><strong>Height</strong><span>Vertical hand position controls amplitude.</span></li><li><strong>Filter</strong><span>Controller input changes the sound’s timbre.</span></li></ol></section>
+    <section class="section detail"><h2>Seven prototypes</h2><p>I started with discrete colour-to-pitch mappings, then added keyboard control, continuous colour changes and particle spawning. The fifth prototype used a GPU neighbour grid to measure local density and explored driving audio from it.</p><p>GPU-to-audio updates introduced too much latency on Quest 3. I separated the particles responsible for visual detail from those controlling sound. The sixth prototype moved interaction into VR. For the seventh, I slowed the colour changes and switched to a pentatonic scale to make improvisation easier.</p>
+    <div class="gallery"><figure><img loading="lazy" src="../../assets/projects/audiovisual-instrument/spatial-hashing.webp" alt="Spatial hashing experiment in the prototype"><figcaption>Prototype 5 · spatial hashing experiment (figure 5.7a).</figcaption></figure><figure><img loading="lazy" src="../../assets/projects/audiovisual-instrument/vr-motion.webp" alt="Motion in the first VR version"><figcaption>Prototype 6 · testing motion in VR (figure 5.8b).</figcaption></figure></div></section>
+    <section class="section detail"><h2>Performing on Quest 3</h2><p>Niagara handles the visual particles and MetaSounds generates the audio. Their updates run on separate threads. Dense particle bursts and fast filter sweeps could briefly fall out of sync. Curl motion and bloom helped maintain the impression of a full cloud with fewer particles.</p><div class="gallery"><figure><img loading="lazy" src="../../assets/projects/audiovisual-instrument/pitch.webp" alt="Coloured particle groups across the VR scene"><figcaption>Final performance · pitch mapping (figure 6.1a).</figcaption></figure><figure><img loading="lazy" src="../../assets/projects/audiovisual-instrument/motion.webp" alt="Particles moving next to an orange light source"><figcaption>Final performance · particle motion (figure 6.2b).</figcaption></figure></div></section>
+    <section class="section detail"><h2>Research credits</h2><p>Instrument design, implementation and performance by John Atkins at the Australian National University. Project supervisors were Dr Ben Swift, Dr Jessica Herrington and Dr Penny Kyburz. Images are from the project report.</p></section>
+    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#e5b3a3" href="../../projects/image-stylisation/index.html"><span><strong>Image stylisation and 3D animation</strong><small>Turning a still image into a moving scene with estimated depth, parallax and post-processing.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#c2d6c0" href="../../projects/air/index.html"><span><strong>Air rendering</strong><small>Winding strokes and soft cloud layers give air a visible direction.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
+  <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
+</body>
+</html>
