@@ -22,18 +22,20 @@
     </nav>
   </header>
   <main id="main"><a class="crumb" href="../../index.html#work">← Selected Work</a>
-    <article style="--swatch:#b6b8ed"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering &amp; Tools</p><h1>Real-Time Surface Generation</h1><p class="lead">GPU-accelerated surface generation using signed distance fields and marching cubes.</p><div class="tags"><span class="tag">GPU meshing</span><span class="tag">Marching cubes</span><span class="tag">GLSL</span></div></header>
+    <article style="--swatch:#b6b8ed"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering &amp; Tools</p><h1>Real-Time Surface Generation</h1><p class="lead">  Real-time generation of dynamic geometry for interactive
+        visual effects and physics simulations, using signed distance
+        fields and GPU-accelerated surface extraction.</p><div class="tags"><span class="tag">GPU meshing</span><span class="tag">Marching cubes</span><span class="tag">GLSL</span></div></header>
 <figure class="study-hero"><img loading="eager" src="../../assets/projects/procedural-meshes/implicit-surface.svg" alt="Triangulated lobes joined at a narrow neck, inside a three-dimensional sample grid."><figcaption>Conceptual study · Two sphere fields share a sampling grid. The lilac triangles follow their blended zero surface.</figcaption></figure>
-    <section class="section detail"><h2>Where is the surface?</h2>
+    <section class="section detail"><h2>Implicit Geometry</h2>
 <p>For a sphere, the signed distance is the distance to its centre minus its radius. Values are negative inside, zero on the boundary and positive outside. A hard union keeps the smaller of two distances. The renderer also supports a smooth minimum, which softens the join. Moving the primitives changes the field, so a bridge can form or disappear without an artist specifying new triangles.</p><div class="plates ">
 <figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/section.svg" alt="Signed contour slice marked inside, boundary and outside."><figcaption><strong>Field cross-section</strong>The bright contour marks zero. The inner and outer contours mark equal offsets on either side.</figcaption></figure>
 <figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/wire.svg" alt="Wireframe of the blended pair from an oblique view."><figcaption><strong>Extracted boundary</strong>Both views use the same two primitives and blend width.</figcaption></figure>
 </div>
     </section>
-    <section class="section detail"><h2>From values to vertices</h2>
+    <section class="section detail"><h2>Isosurface Extraction</h2>
 <p>Sample the field on a regular 3D grid. Each cell classifies its eight corners against the isosurface threshold. An edge with opposite classifications has a crossing. Linear interpolation of its endpoint values places a vertex along that edge.</p><figure class="cell-figure"><img loading="lazy" src="../../assets/projects/procedural-meshes/cell.svg" alt="Eight cube corners, one filled inside corner and seven hollow outside corners. Three gold edge crossings form one lilac triangle."><figcaption>One cell · Filled corner = inside. Hollow corners = outside. Three gold crossings form one triangle.</figcaption></figure><p>The eight classifications select a triangle configuration. Adjacent cells read the same endpoint values on their shared edges, placing their vertices at matching positions.</p>
     </section>
-    <section class="section detail"><h2>One field, four views</h2>
+    <section class="section detail"><h2>Surface Reconstruction</h2>
 <div class="plates ">
 <figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/samples.svg" alt="Regular samples near the blended field boundary."><figcaption><strong>Scalar samples</strong>Bright points lie inside. Only a band around the surface is shown.</figcaption></figure>
 <figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/crossings.svg" alt="Gold points on grid edges across the same pair of lobes."><figcaption><strong>Edge crossings</strong>Each point marks an interpolated zero on a grid edge.</figcaption></figure>
@@ -41,17 +43,119 @@
 <figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/normals.svg" alt="Shaded boundary with short arrows pointing outward."><figcaption><strong>Surface normals</strong>Arrows indicate the outward field gradient on the visible surface.</figcaption></figure>
 </div>
     </section>
-    <section class="section detail"><h2>Two GPU paths, one cell routine</h2>
+    <section class="section detail"><h2>GPU Architecture & Compatibility</h2>
 <ol class="pipeline" aria-label="Pipeline stages"><li>Implicit shapes</li><li>Density samples</li><li>Cell classification</li><li>Triangles</li><li>Vertex buffer</li><li>Draw</li></ol><p>The worker stamps baked shape distances into grid blocks. When trails are present, the GPU evaluates their segment distances and combines them with those samples.</p><dl class="study-list"><div><dt>Compute shader</dt><dd>A workgroup handles 4 × 4 × 4 cells. Its shared 7 × 7 × 7 tile holds five corner samples per axis and a one-sample border on either side. The shader uses neighbouring samples for central-difference normals and writes packed vertices to a buffer.</dd></div><div><dt>OpenGL 4.1 fallback</dt><dd>The geometry shader fetches density from a texture buffer. It uses the same cell classification and interpolation routines. Transform feedback captures the emitted vertices for drawing.</dd></div></dl>
     </section>
-    <section class="section detail"><h2>Less memory per surface</h2>
-<div class="byte-grid">
-<article><h3>Density upload</h3><b>16 → 4 bytes</b><span class="byte-bars" style="--remaining:25%" aria-hidden="true"></span><p>75% fewer bytes per sample. Reconstructing XYZ from the grid leaves one density float. At 65³ samples the upload falls from 4.19 to 1.05 MiB.</p></article>
-<article><h3>Triangle output</h3><b>96 → 48 bytes</b><span class="byte-bars" style="--remaining:50%" aria-hidden="true"></span><p>50% fewer bytes per triangle. Packing the normal and its fourth component into one 32-bit word reduces each of the three vertices from 32 to 16 bytes.</p></article>
-</div><details><summary>Development observations and timing limits</summary><dl class="study-list"><div><dt>Active remeshing · 451 FPS observed</dt><dd>An April 2026 development run recorded 451 FPS while the marching-cubes renderer was rebuilding geometry. That revision reused the voxel upload buffer and removed temporary UV arrays. The record contains no matched baseline, hardware details or grid size for that run.</dd></div>
-        <div><dt>GPU warm-up · 4 × 4 × 4 cells</dt><dd>Three compute-path warm-ups on an RTX 4070 Laptop GPU in December 2026 took 17, 6 and 17 ms for marching cubes, and 14, 15 and 9 ms for dual contouring. These are elapsed initialisation times for each backend’s small test workload, including waiting for the GPU to finish. Gameplay rebuild latency requires a separate measurement.</dd></div>
-      </dl></details>
-    </section>
+        <section class="section detail">
+            <h2>Optimising for real-time performance</h2>
+
+            <p>
+                Dynamic surface generation is computationally expensive, particularly
+                when multiple effects and physics simulations are active simultaneously.
+                Recent development has focused on reducing memory consumption,
+                data transfer costs and GPU workloads to improve frame rates and
+                make these effects accessible to players on less powerful hardware.
+            </p>
+
+            <p>
+                The goal is to preserve visual fidelity and simulation complexity
+                while reducing the computational cost of each generated surface.
+            </p>
+
+            <div class="byte-grid">
+                <article>
+                    <h3>Density upload</h3>
+                    <b>16 → 4 bytes</b>
+                    <span class="byte-bars" style="--remaining:25%"
+                          aria-hidden="true"></span>
+                    <p>
+                        A 75% reduction in data transferred per sample.
+                        Reconstructing spatial coordinates directly from the grid
+                        removes the need to upload redundant positional data.
+                        At 65³ samples, the upload falls from 4.19 to 1.05 MiB
+                        without reducing field resolution.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Triangle output</h3>
+                    <b>96 → 48 bytes</b>
+                    <span class="byte-bars" style="--remaining:50%"
+                          aria-hidden="true"></span>
+                    <p>
+                        A 50% reduction in geometry buffer requirements.
+                        Packing normal data into a single 32-bit value reduces
+                        each vertex from 32 to 16 bytes, allowing more geometry
+                        to be represented within the same memory budget.
+                    </p>
+                </article>
+            </div>
+
+            <details>
+                <summary>Performance testing &amp; ongoing optimisation</summary>
+
+                <p>
+                    Recent development has focused on improving frame rates,
+                    reducing GPU overhead and expanding hardware compatibility.
+                    The objective is to make complex visual effects and physics
+                    simulations accessible to players across a wider range of hardware.
+                </p>
+
+                <h3>Runtime performance</h3>
+
+                <p>
+                    An April 2026 development run achieved 451 FPS during active
+                    remeshing, following improvements to buffer reuse and the
+                    elimination of temporary UV arrays.
+                </p>
+
+                <p class="meta">
+                    Preliminary observation. Hardware configuration, grid resolution
+                    and a comparative baseline were not recorded.
+                </p>
+
+                <h3>GPU backend initialisation</h3>
+
+                <p>
+                    Recent testing evaluates marching cubes and dual contouring
+                    as alternative surface extraction techniques.
+                </p>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Algorithm</th>
+                        <th scope="col">Run 1</th>
+                        <th scope="col">Run 2</th>
+                        <th scope="col">Run 3</th>
+                        <th scope="col">Mean</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">Marching cubes</th>
+                        <td>17 ms</td>
+                        <td>6 ms</td>
+                        <td>17 ms</td>
+                        <td>13.3 ms</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Dual contouring</th>
+                        <td>14 ms</td>
+                        <td>15 ms</td>
+                        <td>9 ms</td>
+                        <td>12.7 ms</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <p class="meta">
+                    December 2026 · RTX 4070 Laptop GPU · 4 × 4 × 4 cells.
+                    Measurements include GPU synchronisation and represent
+                    backend initialisation rather than sustained mesh generation.
+                </p>
+            </details>
+        </section>
     <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
     <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#9ccac7" href="../../projects/trails/index.html"><span><strong>Procedural Trail System</strong><small>Procedural trail geometry with configurable shapes, curves and lifetime behaviours.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Stylised Water</strong><small>Real-time water shaders combining procedural motion, transparency and stylised surface lighting.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#dfbd94" href="../../projects/uniform-system/index.html"><span><strong>Shader Infrastructure</strong><small>A unified framework for shader configuration, uniform management and runtime material control.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
   <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
