@@ -6,8 +6,9 @@
   <meta name="description" content="Procedural trail geometry with configurable shapes, curves and lifetime behaviours.">
   <title>Procedural Trail System · John Atkins</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
-  
-  <script defer src="../../assets/js/captures.js"></script>
+
+
+  <link rel="stylesheet" href="../../assets/css/studies.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +23,27 @@
   </header>
   <main id="main"><a class="crumb" href="../../index.html#work">← Selected Work</a>
     <article style="--swatch:#9ccac7"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering &amp; Tools</p><h1>Procedural Trail System</h1><p class="lead">Procedural trail geometry with configurable shapes, curves and lifetime behaviours.</p><div class="tags"><span class="tag">Signed distance fields</span><span class="tag">Java</span><span class="tag">GLSL</span></div></header>
-    <section class="section detail"><h2>Giving a path a cross-section</h2><p>A trail records path samples with a minimum spacing in blocks and a lifetime in ticks. Head and tail widths set the diameter at birth and expiry. Thickness curves can further vary the radius along the path.</p><p>The density shader handles round, square and sheet cross-sections. A sheet can stay aligned to world up or transport its width along the path. This changes how a ribbon turns around a bend.</p><ol class="flow"><li><strong>Sample</strong><span>Limit the spacing and number of path points.</span></li><li><strong>Shape</strong><span>Choose the cross-section, width and alignment.</span></li><li><strong>Age</strong><span>Narrow the trail as older samples approach expiry.</span></li></ol></section>
-    <section class="section detail" data-capture hidden>
-      <h2>Trail cross-sections</h2>
-      <figure><video controls muted loop playsinline preload="none" aria-label="Trail cross-sections"></video><figcaption>Trail cross-sections · <a href="../../assets/projects/trails/trail-shapes.mp4">Open recording</a></figcaption></figure>
-      <details hidden><summary>Planned recording · local preview</summary><p>Compare a round trail with a sheet along the same path.</p><p>Drop the finished clip at <code>assets/projects/trails/trail-shapes.mp4</code>.</p></details>
+<figure class="study-hero"><img loading="eager" src="../../assets/projects/trails/trail-volume.svg" alt="Curved teal tube with narrowing cross-sections. Amber points follow its centreline."><figcaption>Conceptual envelope · Gold marks the sampled centreline. Teal rings show the local width. The renderer builds the visible surface from distances around these segments.</figcaption></figure>
+    <section class="section detail"><h2>A moving head and a finite history</h2>
+<p>The live head follows the emitter between stored anchors. A new anchor needs both enough movement in blocks and enough elapsed time. The interval is set from the lifetime and point budget, so fast motion cannot immediately fill the history.</p><figure class="cell-figure"><img loading="lazy" src="../../assets/projects/trails/path-samples.svg" alt="Current head followed by a recent anchor, older points, the clipped tail and an expired point."><figcaption>Minimum spacing is measured from the last anchor. The point cap bounds the history. At expiry, the oldest segment is clipped to the lifetime boundary.</figcaption></figure>
+    </section>
+    <section class="section detail"><h2>One path, three cross-sections</h2>
+<div class="plates three">
+<figure class=""><img loading="lazy" src="../../assets/projects/trails/round.svg" alt="Circular end profile and a curved round tube."><figcaption><strong>Round</strong>Radial distance around the segment axis.</figcaption></figure>
+<figure class=""><img loading="lazy" src="../../assets/projects/trails/square.svg" alt="Square end profile and four-sided curved trail."><figcaption><strong>Square</strong>Two perpendicular width axes give the section flat sides.</figcaption></figure>
+<figure class=""><img loading="lazy" src="../../assets/projects/trails/sheet.svg" alt="Thin rectangular section beside a curved sheet."><figcaption><strong>Sheet</strong>Width spans the path while a separate thickness limits its depth.</figcaption></figure>
+</div><p>A world-up sheet takes its width direction perpendicular to both the segment and world up. A transported sheet carries its previous width direction around the bend. The same centreline can therefore produce different ribbon orientations.</p>
+    </section>
+    <section class="section detail"><h2>Thickness over a lifetime</h2>
+<p>Normalised age runs from 0 at birth to 1 at expiry. The base diameter interpolates between head and tail widths. The renderer halves it to get a radius, then applies the stored scale and curve multipliers for age, distance from the head in blocks and speed in blocks per tick.</p><p>Each plot shows radius against normalised age, from the head on the left to the tail on the right. The examples hold the path, speed and other multipliers fixed.</p><div class="plates ">
+<figure class=""><img loading="lazy" src="../../assets/projects/trails/constant.svg" alt="Flat graph beside an even-width trail."><figcaption><strong>Constant</strong>Equal head and tail widths.</figcaption></figure>
+<figure class=""><img loading="lazy" src="../../assets/projects/trails/linear.svg" alt="Descending straight line beside a narrowing trail."><figcaption><strong>Linear taper</strong>The base diameter decreases with age.</figcaption></figure>
+<figure class=""><img loading="lazy" src="../../assets/projects/trails/smooth.svg" alt="Eased descent beside a gently narrowing trail."><figcaption><strong>Smooth taper</strong>The age multiplier eases the change near both ends.</figcaption></figure>
+<figure class=""><img loading="lazy" src="../../assets/projects/trails/pulse.svg" alt="Peaked curve beside a trail that bulges in the middle."><figcaption><strong>Expand and contract</strong>The age multiplier reaches its maximum midway through the lifetime.</figcaption></figure>
+</div>
+    </section>
+    <section class="section detail"><h2>From path to implicit surface</h2>
+<ol class="pipeline" aria-label="Pipeline stages"><li>Emitter movement</li><li>Path samples</li><li>Segment distances</li><li>Combined field</li><li>Extracted surface</li></ol><p>Each segment contributes a signed distance at nearby grid samples. The shader takes the minimum across a trail’s segments, then blends the whole trail into the existing field when smoothing is enabled. The <a href="../procedural-meshes/index.html">surface renderer</a> extracts triangles from that field.</p><p>See the elemental studies for the resulting effects in <a href="../fire/index.html">fire</a>, <a href="../water/index.html">water</a> and <a href="../air/index.html">wind</a>.</p>
     </section>
     <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
     <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#c2d6c0" href="../../projects/air/index.html"><span><strong>Wind &amp; Atmospheric Effects</strong><small>Stylised wind, vortex and atmospheric effects driven by procedural motion.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#b6b8ed" href="../../projects/procedural-meshes/index.html"><span><strong>Real-Time Surface Generation</strong><small>GPU-accelerated surface generation using signed distance fields and marching cubes.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Stylised Water</strong><small>Real-time water shaders combining procedural motion, transparency and stylised surface lighting.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>

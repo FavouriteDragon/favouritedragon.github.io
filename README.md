@@ -23,7 +23,7 @@ Open [the local portfolio](http://127.0.0.1:8000/). Refresh after saving an edit
 
 ## Add a recording
 
-[The media checklist](MEDIA_CHECKLIST.md) gives the filename and suggested shot for each rendering page. Drop an H.264 MP4 at the indicated path and refresh the project page over HTTP. Its existing capture slot becomes a captioned player. Before the file exists, localhost shows the intended filename under a disclosure. On the public host the empty slot stays hidden. The homepage shows a Flame Stream poster and loads the looping preview on request.
+[The media checklist](MEDIA_CHECKLIST.md) lists the outstanding Air Gust gameplay capture. Drop an H.264 MP4 at the indicated path and refresh the project page over HTTP. Its existing capture slot becomes a captioned player. Before the file exists, localhost shows the intended filename under a disclosure. On the public host the empty slot stays hidden. The homepage shows a Flame Stream poster and loads the looping preview on request.
 
 For additional galleries, put web-ready files in the corresponding project asset folder. The COMP4610 page demonstrates static images, a keyboard-operated comparison and a native video with a poster. For multiple encodings, add MP4 and WebM source elements to a native video. Use a normal image for WebP, JPEG, PNG or GIF. Prefer MP4/WebM for long motion sequences. For a completed capture that should also play with JavaScript disabled, replace its capture slot with ordinary video markup like the COMP4610 examples.
 
@@ -40,3 +40,9 @@ After reviewing the content and committing the intended site files, push to `mai
 - Configure the chosen custom domain and HTTPS when the domain is ready.
 - Explore an optional Three.js port of a single reusable shader function. Start with the Fresnel rim, replace Minecraft-specific imports and uniforms, then compare the same controls against a captured in-game reference. Label browser adaptations on the page.
 - Design a styled résumé alongside the supplied Effects PDF.
+
+## Illustrated technical studies
+
+The surface and trail pages use local SVG figures and ordinary HTML. The four extraction stages share one sampled smooth union and camera. The trail diagrams show conceptual cross-sections along one path. They illustrate the distance field used by the mod and require no gameplay capture or WebGL. The surface illustrations use the marching-cubes case table from Three.js 0.179.1 (Cory Gene Bloyd / Paul Bourke; licence beside the figures).
+
+The image study uses matched inputs and outputs from the COMP4610 TEST_KUWAHARA project archive, the dragonkin and processed_village exports, and the village depth comparison from Figure 7. Use the image-pair component for future pairs. Add data-aligned only after checking landmarks; without it or without JavaScript both labelled images remain side by side.
