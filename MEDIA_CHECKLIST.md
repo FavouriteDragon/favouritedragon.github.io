@@ -8,7 +8,7 @@
 | COMP4610 | Sky and moon input images, stylised intermediates and the two original five-second output clips. Posters are actual video frames. | John Atkins — post-processing and parallax. Henry Chan — ML pipeline. Nikhila Gurusinge — Python cleanup, infrastructure and validation. Source artworks belong to their creators. The report credits a Pinterest source for the sky comparison. The moon artist is unconfirmed. |
 | Résumé | Effects résumé PDF as supplied | John Atkins. |
 | Fire rendering | Flame Stream, Fire Strike, Fire Blast and a combat sequence. Trimmed silent gameplay clips with poster frames. | Captured in Avatar: Legend Reforged by John Atkins. |
-| Water rendering | Six silent clips with poster frames cover the control ring, arc, lateral sweep, shield, Octopus Form and dome. White outlines in the later takes are rigid-body hitboxes. | Captured in Avatar: Legend Reforged by John Atkins. |
+| Water rendering | Six silent clips with poster frames cover the control ring, arc, Water Whip, shield, Octopus Form and dome. White outlines in the later takes are rigid-body hitboxes. | Captured in Avatar: Legend Reforged by John Atkins. |
 | Minecraft mods | Four public CurseForge release pages | The release pages carry the mod team credits. |
 
 Additional COMP4610 outputs available locally include dark field, deep sea, sakura town and village. Match their input artwork and individual creator credits before adding further comparisons. Preserve the original academic archive separately.
