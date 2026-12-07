@@ -21,6 +21,14 @@
   </header>
   <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
     <article style="--swatch:#d0b1e3"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Modular GLSL library</h1><p class="lead">The shader library behind Avatar’s elemental effects shapes mesh silhouettes, moves colour across surfaces and breaks up their edges.</p><div class="tags"><span class="tag">GLSL includes</span><span class="tag">Material design</span></div></header>
+    <section class="section detail" id="shader-flow">
+      <h2>Building an elemental shader</h2>
+      <ol class="flow">
+        <li><strong>Define an effect</strong><span>Write a GLSL function for one job, such as calculating rim light.</span></li>
+        <li><strong>Compose the surface</strong><span>Combine the rim weight with colour bands and opacity in the water shader.</span></li>
+        <li><strong>Reuse across materials</strong><span>Use the same rim function with emission and dissolve in fire.</span></li>
+      </ol>
+    </section>
     <section class="section detail" id="water-uniforms">
       <h2>Water shader uniform switching</h2>
       <figure>

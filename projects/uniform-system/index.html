@@ -21,6 +21,14 @@
   </header>
   <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
     <article style="--swatch:#dfbd94"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Java shader and uniform system</h1><p class="lead">Avatar’s Java materials group shader inputs by what they control, from the shape of a cloud to the width of a water highlight.</p><div class="tags"><span class="tag">Java</span><span class="tag">Minecraft rendering</span><span class="tag">Uniform binding</span></div></header>
+    <section class="section detail" id="uniform-flow">
+      <h2>From shader input to material control</h2>
+      <ol class="flow">
+        <li><strong>Define the shader input</strong><span>Declare <code>WaveStrength</code> in GLSL to control vertex displacement.</span></li>
+        <li><strong>Bind it in Java</strong><span>Look up the uniform by name on the active shader instance.</span></li>
+        <li><strong>Tune the material</strong><span>Change the water material’s wave strength to adjust the ripple height.</span></li>
+      </ol>
+    </section>
     <section class="section detail" id="water-uniforms">
       <h2>Water shader uniform switching</h2>
       <figure>
