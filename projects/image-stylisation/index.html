@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Turning a still image into a moving scene with estimated depth, parallax and post-processing.">
-  <title>Image stylisation and 3D animation · John Atkins</title>
+  <meta name="description" content="Transforming static imagery into animated, stylised 3D scenes.">
+  <title>From Image to Animation · John Atkins</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
   <script defer src="../../assets/js/comparison.js"></script>
 </head>
@@ -13,14 +13,14 @@
   <header class="bar">
     <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
     <nav aria-label="Main navigation">
-      <a href="../../index.html#work">Work</a>
-      <a href="../../index.html#mods">Minecraft mods</a>
+      <a href="../../index.html#work">Selected Work</a>
+      <a href="../../index.html#mods">Game Development</a>
       <a href="../../about.html">About</a>
       <a href="../../assets/documents/john-atkins-effects-resume.pdf">Résumé</a>
     </nav>
   </header>
-  <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
-    <article style="--swatch:#e5b3a3"><header class="project-head"><p class="meta">Creative computing and research</p><h1>Image stylisation and 3D animation</h1><p class="lead">Turning a still image into a moving scene with estimated depth, parallax and post-processing.</p><div class="tags"><span class="tag">COMP4610</span><span class="tag">Parallax</span><span class="tag">Post-processing</span></div></header>
+  <main id="main"><a class="crumb" href="../../index.html#work">← Selected Work</a>
+    <article style="--swatch:#e5b3a3"><header class="project-head"><p class="meta">Creative Computing &amp; Research</p><h1>From Image to Animation</h1><p class="lead">Transforming static imagery into animated, stylised 3D scenes.</p><div class="tags"><span class="tag">COMP4610</span><span class="tag">Parallax</span><span class="tag">Post-processing</span></div></header>
     <section class="section media-section"><h2>From a still to a moving scene</h2><section class="section-heading"><h3>Sky</h3>
       <div class="shot-pair"><figure><img loading="lazy" src="../../assets/projects/image-stylisation/sky-input.webp" alt="Original sky artwork"><figcaption>Input · original artwork</figcaption></figure>
       <figure><video controls muted loop playsinline preload="none" aria-label="sky parallax output" poster="../../assets/projects/image-stylisation/sky-poster.webp"><source src="../../assets/projects/image-stylisation/sky.mp4" type="video/mp4"><a href="../../assets/projects/image-stylisation/sky.mp4">Download the animation</a></video><figcaption>Output · play to see the camera move through the depth layers.</figcaption></figure></div>
@@ -31,7 +31,7 @@
       <section class="section detail"><h2>Making a flat image move</h2><p>The team fine-tuned a pixelisation model using Kuwahara filtering, then compared MiDaS and Depth Anything V2 for monocular depth estimation. The resulting depth map drives a parallax offset as the camera moves.</p><p>I worked on the final rendering stage, adapting the parallax sampling and adding adjustable bloom and edge treatment to DepthFlow. Larger camera moves can reveal stretched pixels where the input image has no information about the background.</p>
       <ol class="flow"><li><strong>Stylise</strong><span>Filter the image while preserving its larger shapes.</span></li><li><strong>Estimate depth</strong><span>Infer the relative depth of visible features.</span></li><li><strong>Animate</strong><span>Offset image samples with depth and camera motion.</span></li></ol></section>
       <section class="section detail"><h2>Contributions and image credits</h2><p>John Atkins developed the post-processing and parallax. Henry Chan built the machine-learning pipeline. Nikhila Gurusinge handled Python cleanup, project infrastructure and validation.</p><p>The input artworks were sourced from the web and Pinterest. Credit belongs to their respective creators. The project report cites <a href="https://www.pinterest.com/pin/70437489608539/">Elvis on Pinterest</a> for its sky comparison. The moon artist is unconfirmed.</p></section>
-    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#d1b4ef" href="../../projects/audiovisual-instrument/index.html"><span><strong>VR audiovisual instrument</strong><small>Playing sound by moving through clouds of coloured particles.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Water rendering</strong><small>Balancing transparency and rim light on a moving body of water.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
+    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#d1b4ef" href="../../projects/audiovisual-instrument/index.html"><span><strong>Sound Clouds</strong><small>An immersive musical instrument that transforms colour, motion and spatial interaction into sound.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Stylised Water</strong><small>Real-time water shaders combining procedural motion, transparency and stylised surface lighting.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
   <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
 </body>
 </html>

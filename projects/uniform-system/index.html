@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Avatar’s Java materials group shader inputs by what they control, from the shape of a cloud to the width of a water highlight.">
-  <title>Java shader and uniform system · John Atkins</title>
+  <meta name="description" content="A unified framework for shader configuration, uniform management and runtime material control.">
+  <title>Shader Infrastructure · John Atkins</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
   
 </head>
@@ -13,14 +13,14 @@
   <header class="bar">
     <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
     <nav aria-label="Main navigation">
-      <a href="../../index.html#work">Work</a>
-      <a href="../../index.html#mods">Minecraft mods</a>
+      <a href="../../index.html#work">Selected Work</a>
+      <a href="../../index.html#mods">Game Development</a>
       <a href="../../about.html">About</a>
       <a href="../../assets/documents/john-atkins-effects-resume.pdf">Résumé</a>
     </nav>
   </header>
-  <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
-    <article style="--swatch:#dfbd94"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering engineering and tools</p><h1>Java shader and uniform system</h1><p class="lead">Avatar’s Java materials group shader inputs by what they control, from the shape of a cloud to the width of a water highlight.</p><div class="tags"><span class="tag">Java</span><span class="tag">Minecraft rendering</span><span class="tag">Uniform binding</span></div></header>
+  <main id="main"><a class="crumb" href="../../index.html#work">← Selected Work</a>
+    <article style="--swatch:#dfbd94"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering &amp; Tools</p><h1>Shader Infrastructure</h1><p class="lead">A unified framework for shader configuration, uniform management and runtime material control.</p><div class="tags"><span class="tag">Java</span><span class="tag">Minecraft rendering</span><span class="tag">Uniform binding</span></div></header>
     <section class="section detail" id="uniform-flow">
       <h2>From shader input to material control</h2>
       <ol class="flow">
@@ -52,7 +52,7 @@
       </dl>
     </section>
     <section class="section detail"><h2>Project context</h2><p>The renderer selects a shader, applies its material preset, then binds textures and values specific to the current draw. The <a href="../glsl-library/index.html">GLSL library</a> turns those inputs into the visible surface.</p><p>The elemental renderer is part of the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>.</p></section>
-    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#f6aa80" href="../../projects/fire/index.html"><span><strong>Fire rendering</strong><small>A moving flame with an emissive rim and a dissolving edge.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#d0b1e3" href="../../projects/glsl-library/index.html"><span><strong>Modular GLSL library</strong><small>Shared shader functions for surface colour, opacity and motion.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#b6b8ed" href="../../projects/procedural-meshes/index.html"><span><strong>Procedural mesh construction</strong><small>Turning a sampled density field into a surface that can change shape during play.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
+    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#f6aa80" href="../../projects/fire/index.html"><span><strong>Procedural Fire</strong><small>Procedural flames and stylised fire effects for dynamic elemental combat.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#d0b1e3" href="../../projects/glsl-library/index.html"><span><strong>GLSL Shader Framework</strong><small>A reusable collection of shader functions for constructing and composing visual effects.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#b6b8ed" href="../../projects/procedural-meshes/index.html"><span><strong>Real-Time Surface Generation</strong><small>GPU-accelerated surface generation using signed distance fields and marching cubes.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
   <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
 </body>
 </html>
