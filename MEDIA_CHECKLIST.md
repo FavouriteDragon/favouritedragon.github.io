@@ -7,17 +7,17 @@
 | VR audiovisual instrument | Final performance link, two hue-to-pitch stills, particle motion, spatial hashing experiment and early VR motion | John Atkins, ANU project report, figures 5.7a, 5.8b, 6.1a–b and 6.2b. The full report stays outside the site pending release approval. |
 | COMP4610 | Sky and moon input images, stylised intermediates and the two original five-second output clips. Posters are actual video frames. | John Atkins — post-processing and parallax. Henry Chan — ML pipeline. Nikhila Gurusinge — Python cleanup, infrastructure and validation. Source artworks belong to their creators. The report credits a Pinterest source for the sky comparison. The moon artist is unconfirmed. |
 | Résumé | Effects résumé PDF as supplied | John Atkins. |
+| Fire rendering | Flame Stream, Fire Strike, Fire Blast and a combat sequence. Trimmed silent gameplay clips with poster frames. | Captured in Avatar: Legend Reforged by John Atkins. |
 | Minecraft mods | Four public CurseForge release pages | The release pages carry the mod team credits. |
 
 Additional COMP4610 outputs available locally include dark field, deep sea, sakura town and village. Match their input artwork and individual creator credits before adding further comparisons. Preserve the original academic archive separately.
 
 ## Record next
 
-Start with one 6–10 second gameplay shot each for fire, water and air. Keep the camera steady and leave a beat before and after the action. Add a second angle when it reveals something the first hides. For geometry or parameter comparisons, keep the shape, lighting and camera matched. Keep the full-resolution master outside the site.
+Fire has a first set of captures. Next, record one 6–10 second gameplay shot each for water and air. Keep the camera steady and leave a beat before and after the action. Add a second angle when it reveals something the first hides. For geometry or parameter comparisons, keep the shape, lighting and camera matched. Keep the full-resolution master outside the site.
 
 | Showcase | File to drop into the site | Suggested shot |
 | --- | --- | --- |
-| [Flame Stream in motion](projects/fire/index.html) | `assets/projects/fire/flame-stream.mp4` | Record a fixed-camera cast that includes ignition, travel and dissipation. |
 | [Water surface in motion](projects/water/index.html) | `assets/projects/water/water-surface.mp4` | Orbit the same body of water so the silhouette and centre can be compared. |
 | [Air Gust in motion](projects/air/index.html) | `assets/projects/air/air-gust.mp4` | Capture one gust against a background that leaves the winding strokes visible. |
 | [Density, wireframe and shaded mesh](projects/procedural-meshes/index.html) | `assets/projects/procedural-meshes/surface-stages.mp4` | Record the same shape and camera across the available debug views. |
