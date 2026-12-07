@@ -8,17 +8,17 @@
 | COMP4610 | Sky and moon input images, stylised intermediates and the two original five-second output clips. Posters are actual video frames. | John Atkins — post-processing and parallax. Henry Chan — ML pipeline. Nikhila Gurusinge — Python cleanup, infrastructure and validation. Source artworks belong to their creators. The report credits a Pinterest source for the sky comparison. The moon artist is unconfirmed. |
 | Résumé | Effects résumé PDF as supplied | John Atkins. |
 | Fire rendering | Flame Stream, Fire Strike, Fire Blast and a combat sequence. Trimmed silent gameplay clips with poster frames. | Captured in Avatar: Legend Reforged by John Atkins. |
+| Water rendering | Six silent clips with poster frames cover the control ring, arc, lateral sweep, shield, Octopus Form and dome. White outlines in the later takes are rigid-body hitboxes. | Captured in Avatar: Legend Reforged by John Atkins. |
 | Minecraft mods | Four public CurseForge release pages | The release pages carry the mod team credits. |
 
 Additional COMP4610 outputs available locally include dark field, deep sea, sakura town and village. Match their input artwork and individual creator credits before adding further comparisons. Preserve the original academic archive separately.
 
 ## Record next
 
-Fire has a first set of captures. Next, record one 6–10 second gameplay shot each for water and air. Keep the camera steady and leave a beat before and after the action. Add a second angle when it reveals something the first hides. For geometry or parameter comparisons, keep the shape, lighting and camera matched. Keep the full-resolution master outside the site.
+Fire and water have gameplay captures. Next, record one 6–10 second shot for air. Keep the camera steady and leave a beat before and after the action. Add a second angle when it reveals something the first hides. For geometry or parameter comparisons, keep the shape, lighting and camera matched. Keep the full-resolution master outside the site.
 
 | Showcase | File to drop into the site | Suggested shot |
 | --- | --- | --- |
-| [Water surface in motion](projects/water/index.html) | `assets/projects/water/water-surface.mp4` | Orbit the same body of water so the silhouette and centre can be compared. |
 | [Air Gust in motion](projects/air/index.html) | `assets/projects/air/air-gust.mp4` | Capture one gust against a background that leaves the winding strokes visible. |
 | [Density, wireframe and shaded mesh](projects/procedural-meshes/index.html) | `assets/projects/procedural-meshes/surface-stages.mp4` | Record the same shape and camera across the available debug views. |
 | [Trail cross-sections](projects/trails/index.html) | `assets/projects/trails/trail-shapes.mp4` | Compare a round trail with a sheet along the same path. |

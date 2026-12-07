@@ -7,7 +7,6 @@
   <title>Water rendering · John Atkins</title>
   <link rel="stylesheet" href="../../assets/css/site.css">
   
-  <script defer src="../../assets/js/captures.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +21,57 @@
   </header>
   <main id="main"><a class="crumb" href="../../index.html#work">← Selected work</a>
     <article style="--swatch:#94cce6"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Shaders and visual effects</p><h1>Water rendering</h1><p class="lead">Balancing transparency and rim light on a moving body of water.</p><div class="tags"><span class="tag">GLSL</span><span class="tag">Fresnel</span><span class="tag">Transparency</span></div></header>
+    <section class="section detail"><h2>The water control ring</h2>
+      <figure>
+        <video controls muted playsinline preload="none" width="1280" poster="../../assets/projects/water/water-control.webp" aria-label="Water Control gameplay capture">
+          <source src="../../assets/projects/water/water-control.webm" type="video/webm">
+          <a href="../../assets/projects/water/water-control.webm">Open the Water Control recording</a>
+        </video>
+        <figcaption><strong>Water Control</strong> · The camera tilts from the side of the ring to the open centre. A pulse pushes the water out across the grass before it draws back around the player.</figcaption>
+      </figure>
+    </section>
+    <section class="section detail"><h2>Casting from the ring</h2>
+      <p>The white outlines in the following captures show the rigid-body hitboxes inside the water.</p>
+      <div class="gallery"><figure>
+        <video controls muted playsinline preload="none" width="1280" poster="../../assets/projects/water/water-arc.webp" aria-label="Water Arc gameplay capture">
+          <source src="../../assets/projects/water/water-arc.webm" type="video/webm">
+          <a href="../../assets/projects/water/water-arc.webm">Open the Water Arc recording</a>
+        </video>
+        <figcaption><strong>Water Arc</strong> · A narrow strand lifts from the ring and travels across the clearing, separating into smaller drops.</figcaption>
+      </figure>
+      <figure>
+        <video controls muted playsinline preload="none" width="1280" poster="../../assets/projects/water/water-sweep.webp" aria-label="Sideways sweep gameplay capture">
+          <source src="../../assets/projects/water/water-sweep.webm" type="video/webm">
+          <a href="../../assets/projects/water/water-sweep.webm">Open the Sideways sweep recording</a>
+        </video>
+        <figcaption><strong>Sideways sweep</strong> · Seen from behind the player, the water stretches to one side in a long, low curve.</figcaption>
+      </figure></div>
+    </section>
+    <section class="section detail"><h2>Shield and Octopus Form</h2>
+      <div class="gallery"><figure>
+        <video controls muted playsinline preload="none" width="1280" poster="../../assets/projects/water/water-shield.webp" aria-label="Water Shield gameplay capture">
+          <source src="../../assets/projects/water/water-shield.webm" type="video/webm">
+          <a href="../../assets/projects/water/water-shield.webm">Open the Water Shield recording</a>
+        </video>
+        <figcaption><strong>Water Shield</strong> · Water rises in front of the player. Trees remain visible through the blue surface before the shield breaks apart.</figcaption>
+      </figure>
+      <figure>
+        <video controls muted playsinline preload="none" width="1280" poster="../../assets/projects/water/octopus-form.webp" aria-label="Octopus Form gameplay capture">
+          <source src="../../assets/projects/water/octopus-form.webm" type="video/webm">
+          <a href="../../assets/projects/water/octopus-form.webm">Open the Octopus Form recording</a>
+        </video>
+        <figcaption><strong>Octopus Form</strong> · The ring separates into curling arms. Their tips fan out and then fold back into a single ring.</figcaption>
+      </figure></div>
+    </section>
     <section class="section detail"><h2>Keeping the silhouette legible</h2><p>On a transparent mesh, a single opacity value makes it difficult to keep both the centre and the silhouette readable. The water shader has separate base and rim alpha values. The angle between the camera and surface normal determines how much each contributes.</p><p>Colour and opacity have separate controls. A material can increase rim emission while keeping the centre translucent. The same Fresnel functions also drive the fire material, where the artistic aim is a luminous edge.</p><ol class="flow"><li><strong>Surface style</strong><span>Evaluate the colour and alpha of the mesh.</span></li><li><strong>Viewing angle</strong><span>Calculate the Fresnel weight.</span></li><li><strong>Final surface</strong><span>Mix the alpha endpoints and add rim emission.</span></li></ol></section>
-    <section class="section detail" data-capture hidden>
-      <h2>Water surface in motion</h2>
-      <figure><video controls muted loop playsinline preload="none" aria-label="Water surface in motion"></video><figcaption>Water surface in motion · <a href="../../assets/projects/water/water-surface.mp4">Open recording</a></figcaption></figure>
-      <details hidden><summary>Planned recording · local preview</summary><p>Orbit the same body of water so the silhouette and centre can be compared.</p><p>Drop the finished clip at <code>assets/projects/water/water-surface.mp4</code>.</p></details>
+    <section class="section detail"><h2>Inside and outside the dome</h2>
+      <figure>
+        <video controls muted playsinline preload="none" width="1280" poster="../../assets/projects/water/water-dome.webp" aria-label="Water Dome gameplay capture">
+          <source src="../../assets/projects/water/water-dome.webm" type="video/webm">
+          <a href="../../assets/projects/water/water-dome.webm">Open the Water Dome recording</a>
+        </video>
+        <figcaption><strong>Water Dome</strong> · From inside, the landscape takes on the blue tint of the water. The third-person view reveals the curved shell as it collapses back into the ring.</figcaption>
+      </figure>
     </section>
     <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
     <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#f6aa80" href="../../projects/fire/index.html"><span><strong>Fire rendering</strong><small>A moving flame with an emissive rim and a dissolving edge.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#b6b8ed" href="../../projects/procedural-meshes/index.html"><span><strong>Procedural mesh construction</strong><small>Turning a sampled density field into a surface that can change shape during play.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#d0b1e3" href="../../projects/glsl-library/index.html"><span><strong>Modular GLSL library</strong><small>Shared shader functions for surface colour, opacity and motion.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
