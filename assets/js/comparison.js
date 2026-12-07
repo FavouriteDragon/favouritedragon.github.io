@@ -3,7 +3,7 @@ for (const figure of document.querySelectorAll('.image-pair[data-aligned]')) {
   const control = figure.querySelector('input');
   const update = () => {
     figure.style.setProperty('--split', control.value + '%');
-    control.setAttribute('aria-valuetext', control.value + '% original image visible');
+    control.setAttribute('aria-valuetext', control.value + '% stylised image visible');
   };
   figure.classList.add('has-divider');
   control.parentElement.hidden = false;
