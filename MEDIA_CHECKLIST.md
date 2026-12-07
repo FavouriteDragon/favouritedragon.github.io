@@ -9,6 +9,7 @@
 | Résumé | Effects résumé PDF as supplied | John Atkins. |
 | Fire rendering | Flame Stream, Fire Strike, Fire Blast and a combat sequence. Trimmed silent gameplay clips with poster frames. | Captured in Avatar: Legend Reforged by John Atkins. |
 | Water rendering | Six silent clips with poster frames cover the control ring, arc, Water Whip, shield, Octopus Form and dome. White outlines in the later takes are rigid-body hitboxes. | Captured in Avatar: Legend Reforged by John Atkins. |
+| GLSL library and Java uniforms | One shared water-ring clip shows changes to Fresnel, UV scale, wave strength and wave speed. | In-game capture by John Atkins. |
 | Minecraft mods | Four public CurseForge release pages | The release pages carry the mod team credits. |
 
 Additional COMP4610 outputs available locally include dark field, deep sea, sakura town and village. Match their input artwork and individual creator credits before adding further comparisons. Preserve the original academic archive separately.
@@ -22,7 +23,6 @@ Fire and water have gameplay captures. Next, record one 6–10 second shot for a
 | [Air Gust in motion](projects/air/index.html) | `assets/projects/air/air-gust.mp4` | Capture one gust against a background that leaves the winding strokes visible. |
 | [Density, wireframe and shaded mesh](projects/procedural-meshes/index.html) | `assets/projects/procedural-meshes/surface-stages.mp4` | Record the same shape and camera across the available debug views. |
 | [Trail cross-sections](projects/trails/index.html) | `assets/projects/trails/trail-shapes.mp4` | Compare a round trail with a sheet along the same path. |
-| Optional shared clip for the [GLSL library](projects/glsl-library/index.html) and [Java uniforms](projects/uniform-system/index.html) | `assets/projects/glsl-library/fresnel-sweep.mp4` | Compare two labelled water Fresnel power values from a fixed view. A cut between takes works. Both pages use this file. |
 
 ## Mesh figures and follow-up capture
 
@@ -33,7 +33,7 @@ For a gameplay comparison, repeat the same water formation at a fixed camera, ef
 ## Details for the next editing pass
 
 - For each elemental shader, pair a final gameplay loop with an isolated material or parameter variation. Confirm the ability and parameter names in the caption.
-- The engineering pages currently use implementation descriptions and stage diagrams. Add source excerpts once cleared for public release. Verify hardware, resolution and timing method before reporting performance numbers.
+- The engineering pages currently use implementation descriptions and stage diagrams. John has cleared his Minecraft mod code for public excerpts. Verify hardware, resolution and timing method before reporting performance numbers.
 - The seven Minecraft pages describe related systems from a collaborative mod. Confirm individual responsibilities before adding per-system authorship claims.
 - The homepage can feature an elemental capture or a showreel once one is selected.
 - Add the public LinkedIn link once available. Review the original artwork credits when better provenance becomes available.
