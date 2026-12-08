@@ -1,51 +1,130 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="GPU-accelerated surface generation using signed distance fields and marching cubes.">
-  <title>Real-Time Surface Generation · John Atkins</title>
-  <link rel="stylesheet" href="../../assets/css/site.css">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="GPU-accelerated surface generation using signed distance fields and marching cubes."
+          name="description">
+    <title>Real-Time Surface Generation · John Atkins</title>
+    <link href="../../assets/css/site.css" rel="stylesheet">
 
 
-  <link rel="stylesheet" href="../../assets/css/studies.css">
+    <link href="../../assets/css/studies.css" rel="stylesheet">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
     <a class="brand" href="../../index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
     <nav aria-label="Main navigation">
-      <a href="../../index.html#work">Selected Work</a>
-      <a href="../../index.html#mods">Game Development</a>
-      <a href="../../about.html">About</a>
-      <a href="../../resume.html">Résumé</a>
+        <a href="../../index.html#work">Selected Work</a>
+        <a href="../../index.html#mods">Game Development</a>
+        <a href="../../about.html">About</a>
+        <a href="../../resume.html">Résumé</a>
     </nav>
-  </header>
-  <main id="main"><a class="crumb" href="../../index.html#work">← Selected Work</a>
-    <article style="--swatch:#b6b8ed"><header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering &amp; Tools</p><h1>Real-Time Surface Generation</h1><p class="lead">  Real-time generation of dynamic geometry for interactive
-        visual effects and physics simulations, using signed distance
-        fields and GPU-accelerated surface extraction.</p><div class="tags"><span class="tag">GPU meshing</span><span class="tag">Marching cubes</span><span class="tag">GLSL</span></div></header>
-<figure class="study-hero"><img loading="eager" src="../../assets/projects/procedural-meshes/implicit-surface.svg" alt="Triangulated lobes joined at a narrow neck, inside a three-dimensional sample grid."><figcaption>Conceptual study · Two sphere fields share a sampling grid. The lilac triangles follow their blended zero surface.</figcaption></figure>
-    <section class="section detail"><h2>Implicit Geometry</h2>
-<p>For a sphere, the signed distance is the distance to its centre minus its radius. Values are negative inside, zero on the boundary and positive outside. A hard union keeps the smaller of two distances. The renderer also supports a smooth minimum, which softens the join. Moving the primitives changes the field, so a bridge can form or disappear without an artist specifying new triangles.</p><div class="plates ">
-<figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/section.svg" alt="Signed contour slice marked inside, boundary and outside."><figcaption><strong>Field cross-section</strong>The bright contour marks zero. The inner and outer contours mark equal offsets on either side.</figcaption></figure>
-<figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/wire.svg" alt="Wireframe of the blended pair from an oblique view."><figcaption><strong>Extracted boundary</strong>Both views use the same two primitives and blend width.</figcaption></figure>
-</div>
-    </section>
-    <section class="section detail"><h2>Isosurface Extraction</h2>
-<p>Sample the field on a regular 3D grid. Each cell classifies its eight corners against the isosurface threshold. An edge with opposite classifications has a crossing. Linear interpolation of its endpoint values places a vertex along that edge.</p><figure class="cell-figure"><img loading="lazy" src="../../assets/projects/procedural-meshes/cell.svg" alt="Eight cube corners, one filled inside corner and seven hollow outside corners. Three gold edge crossings form one lilac triangle."><figcaption>One cell · Filled corner = inside. Hollow corners = outside. Three gold crossings form one triangle.</figcaption></figure><p>The eight classifications select a triangle configuration. Adjacent cells read the same endpoint values on their shared edges, placing their vertices at matching positions.</p>
-    </section>
-    <section class="section detail"><h2>Surface Reconstruction</h2>
-<div class="plates ">
-<figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/samples.svg" alt="Regular samples near the blended field boundary."><figcaption><strong>Scalar samples</strong>Bright points lie inside. Only a band around the surface is shown.</figcaption></figure>
-<figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/crossings.svg" alt="Gold points on grid edges across the same pair of lobes."><figcaption><strong>Edge crossings</strong>Each point marks an interpolated zero on a grid edge.</figcaption></figure>
-<figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/wire.svg" alt="Triangles connecting the gold crossings into a continuous surface."><figcaption><strong>Triangle mesh</strong>The cell configurations connect the crossings.</figcaption></figure>
-<figure class=""><img loading="lazy" src="../../assets/projects/procedural-meshes/normals.svg" alt="Shaded boundary with short arrows pointing outward."><figcaption><strong>Surface normals</strong>Arrows indicate the outward field gradient on the visible surface.</figcaption></figure>
-</div>
-    </section>
-    <section class="section detail"><h2>GPU Architecture & Compatibility</h2>
-<ol class="pipeline" aria-label="Pipeline stages"><li>Implicit shapes</li><li>Density samples</li><li>Cell classification</li><li>Triangles</li><li>Vertex buffer</li><li>Draw</li></ol><p>The worker stamps baked shape distances into grid blocks. When trails are present, the GPU evaluates their segment distances and combines them with those samples.</p><dl class="study-list"><div><dt>Compute shader</dt><dd>A workgroup handles 4 × 4 × 4 cells. Its shared 7 × 7 × 7 tile holds five corner samples per axis and a one-sample border on either side. The shader uses neighbouring samples for central-difference normals and writes packed vertices to a buffer.</dd></div><div><dt>OpenGL 4.1 fallback</dt><dd>The geometry shader fetches density from a texture buffer. It uses the same cell classification and interpolation routines. Transform feedback captures the emitted vertices for drawing.</dd></div></dl>
-    </section>
+</header>
+<main id="main"><a class="crumb" href="../../index.html#work">← Selected Work</a>
+    <article style="--swatch:#b6b8ed">
+        <header class="project-head"><p class="meta">Avatar: Legend Reforged · Rendering &amp; Tools</p>
+            <h1>Real-Time Surface Generation</h1>
+            <p class="lead"> Real-time generation of dynamic geometry for interactive
+                visual effects and physics simulations, using signed distance
+                fields and GPU-accelerated surface extraction.</p>
+            <div class="tags"><span class="tag">GPU meshing</span><span class="tag">Marching cubes</span><span
+                    class="tag">GLSL</span></div>
+        </header>
+        <figure class="study-hero"><img alt="Triangulated lobes joined at a narrow neck, inside a three-dimensional sample grid."
+                                        loading="eager"
+                                        src="../../assets/projects/procedural-meshes/implicit-surface.svg">
+            <figcaption>Conceptual study · Two sphere fields share a sampling grid. The lilac triangles follow their
+                blended zero surface.
+            </figcaption>
+        </figure>
+        <section class="section detail"><h2>Implicit Geometry</h2>
+            <p>For a sphere, the signed distance is the distance to its centre minus its radius. Values are negative
+                inside, zero on the boundary and positive outside. A hard union keeps the smaller of two distances. The
+                renderer also supports a smooth minimum, which softens the join. Moving the primitives changes the
+                field, so a bridge can form or disappear without an artist specifying new triangles.</p>
+            <div class="plates ">
+                <figure class=""><img alt="Signed contour slice marked inside, boundary and outside." loading="lazy"
+                                      src="../../assets/projects/procedural-meshes/section.svg">
+                    <figcaption><strong>Field cross-section</strong>The bright contour marks zero. The inner and outer
+                        contours mark equal offsets on either side.
+                    </figcaption>
+                </figure>
+                <figure class=""><img alt="Wireframe of the blended pair from an oblique view." loading="lazy"
+                                      src="../../assets/projects/procedural-meshes/wire.svg">
+                    <figcaption><strong>Extracted boundary</strong>Both views use the same two primitives and blend
+                        width.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="section detail"><h2>Isosurface Extraction</h2>
+            <p>Sample the field on a regular 3D grid. Each cell classifies its eight corners against the isosurface
+                threshold. An edge with opposite classifications has a crossing. Linear interpolation of its endpoint
+                values places a vertex along that edge.</p>
+            <figure class="cell-figure"><img alt="Eight cube corners, one filled inside corner and seven hollow outside corners. Three gold edge crossings form one lilac triangle." loading="lazy"
+                                             src="../../assets/projects/procedural-meshes/cell.svg">
+                <figcaption>One cell · Filled corner = inside. Hollow corners = outside. Three gold crossings form one
+                    triangle.
+                </figcaption>
+            </figure>
+            <p>The eight classifications select a triangle configuration. Adjacent cells read the same endpoint values
+                on their shared edges, placing their vertices at matching positions.</p>
+        </section>
+        <section class="section detail"><h2>Surface Reconstruction</h2>
+            <div class="plates ">
+                <figure class=""><img alt="Regular samples near the blended field boundary." loading="lazy"
+                                      src="../../assets/projects/procedural-meshes/samples.svg">
+                    <figcaption><strong>Scalar samples</strong>Bright points lie inside. Only a band around the surface
+                        is shown.
+                    </figcaption>
+                </figure>
+                <figure class=""><img alt="Gold points on grid edges across the same pair of lobes." loading="lazy"
+                                      src="../../assets/projects/procedural-meshes/crossings.svg">
+                    <figcaption><strong>Edge crossings</strong>Each point marks an interpolated zero on a grid edge.
+                    </figcaption>
+                </figure>
+                <figure class=""><img alt="Triangles connecting the gold crossings into a continuous surface." loading="lazy"
+                                      src="../../assets/projects/procedural-meshes/wire.svg">
+                    <figcaption><strong>Triangle mesh</strong>The cell configurations connect the crossings.
+                    </figcaption>
+                </figure>
+                <figure class=""><img alt="Shaded boundary with short arrows pointing outward." loading="lazy"
+                                      src="../../assets/projects/procedural-meshes/normals.svg">
+                    <figcaption><strong>Surface normals</strong>Arrows indicate the outward field gradient on the
+                        visible surface.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="section detail"><h2>GPU Architecture & Compatibility</h2>
+            <ol aria-label="Pipeline stages" class="pipeline">
+                <li>Implicit shapes</li>
+                <li>Density samples</li>
+                <li>Cell classification</li>
+                <li>Triangles</li>
+                <li>Vertex buffer</li>
+                <li>Draw</li>
+            </ol>
+            <p>The worker stamps baked shape distances into grid blocks. When trails are present, the GPU evaluates
+                their segment distances and combines them with those samples.</p>
+            <dl class="study-list">
+                <div>
+                    <dt>Compute shader</dt>
+                    <dd>A workgroup handles 4 × 4 × 4 cells. Its shared 7 × 7 × 7 tile holds five corner samples per
+                        axis and a one-sample border on either side. The shader uses neighbouring samples for
+                        central-difference normals and writes packed vertices to a buffer.
+                    </dd>
+                </div>
+                <div>
+                    <dt>OpenGL 4.1 fallback</dt>
+                    <dd>The geometry shader fetches density from a texture buffer. It uses the same cell classification
+                        and interpolation routines. Transform feedback captures the emitted vertices for drawing.
+                    </dd>
+                </div>
+            </dl>
+        </section>
         <section class="section detail">
             <h2>Optimising for real-time performance</h2>
 
@@ -66,8 +145,8 @@
                 <article>
                     <h3>Density upload</h3>
                     <b>16 → 4 bytes</b>
-                    <span class="byte-bars" style="--remaining:25%"
-                          aria-hidden="true"></span>
+                    <span aria-hidden="true" class="byte-bars"
+                          style="--remaining:25%"></span>
                     <p>
                         A 75% reduction in data transferred per sample.
                         Reconstructing spatial coordinates directly from the grid
@@ -80,8 +159,8 @@
                 <article>
                     <h3>Triangle output</h3>
                     <b>96 → 48 bytes</b>
-                    <span class="byte-bars" style="--remaining:50%"
-                          aria-hidden="true"></span>
+                    <span aria-hidden="true" class="byte-bars"
+                          style="--remaining:50%"></span>
                     <p>
                         A 50% reduction in geometry buffer requirements.
                         Packing normal data into a single 32-bit value reduces
@@ -156,8 +235,27 @@
                 </p>
             </details>
         </section>
-    <section class="section detail"><h2>Project context</h2><p>This is one of seven rendering studies from the collaborative Minecraft mod <a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend Reforged</a>. The project page lists the mod team and published builds.</p></section>
-    <section class="section detail"><h2>Related work</h2><ul class="rows"><li><a class="row" style="--swatch:#9ccac7" href="../../projects/trails/index.html"><span><strong>Procedural Trail System</strong><small>Procedural trail geometry with configurable shapes, curves and lifetime behaviours.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#94cce6" href="../../projects/water/index.html"><span><strong>Stylised Water</strong><small>Real-time water shaders combining procedural motion, transparency and stylised surface lighting.</small></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a class="row" style="--swatch:#dfbd94" href="../../projects/uniform-system/index.html"><span><strong>Shader Infrastructure</strong><small>A unified framework for shader configuration, uniform management and runtime material control.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></article></main>
-  <footer><span>John Atkins</span><div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a></div></footer>
+        <section class="section detail"><h2>Project context</h2>
+            <p>This is one of seven rendering studies from the collaborative Minecraft mod <a
+                    href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged">Avatar: Legend
+                Reforged</a>. The project page lists the mod team and published builds.</p></section>
+        <section class="section detail"><h2>Related work</h2>
+            <ul class="rows">
+                <li><a class="row" href="../../projects/trails/index.html" style="--swatch:#9ccac7"><span><strong>Procedural Trail System</strong><small>Procedural trail geometry with configurable shapes, curves and lifetime behaviours.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="../../projects/water/index.html" style="--swatch:#94cce6"><span><strong>Stylised Water</strong><small>Real-time water shaders combining procedural motion, transparency and stylised surface lighting.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="../../projects/uniform-system/index.html"
+                       style="--swatch:#dfbd94"><span><strong>Shader Infrastructure</strong><small>A unified framework for shader configuration, uniform management and runtime material control.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+            </ul>
+        </section>
+    </article>
+</main>
+<footer><span>John Atkins</span>
+    <div class="actions"><a class="utility" href="../../about.html#contact">Contact</a><a class="utility"
+                                                                                          href="https://github.com/FavouriteDragon">GitHub
+        ↗</a></div>
+</footer>
 </body>
 </html>

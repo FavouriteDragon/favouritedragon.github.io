@@ -1,81 +1,147 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected real-time rendering, technical art and creative computing projects by John Atkins.">
-  <title>John Atkins — Rendering &amp; Technical Art</title>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/showcase.js" defer></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="Selected real-time rendering, technical art and creative computing projects by John Atkins."
+          name="description">
+    <title>John Atkins — Rendering &amp; Technical Art</title>
+    <link href="assets/css/site.css" rel="stylesheet">
+    <script defer src="assets/js/showcase.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
     <a class="brand" href="index.html"><span aria-hidden="true" class="mark"></span> John Atkins</a>
     <nav aria-label="Main navigation">
-      <a href="index.html#work">Selected Work</a>
-      <a href="index.html#mods">Game Development</a>
-      <a href="about.html">About</a>
-      <a href="resume.html">Résumé</a>
+        <a href="index.html#work">Selected Work</a>
+        <a href="index.html#mods">Game Development</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Résumé</a>
     </nav>
-  </header>
-  <main id="main">
+</header>
+<main id="main">
     <div class="intro">
-      <div><h1>John Atkins</h1><p class="discipline">Rendering · Technical Art · Creative Computing</p></div>
-      <p class="lead">I create dynamic worlds through graphics, mathematics and code. From real-time visual effects to immersive audiovisual instruments, my work bridges engineering and artistic expression.</p>
+        <div><h1>John Atkins</h1>
+            <p class="discipline">Rendering · Technical Art · Creative Computing</p></div>
+        <p class="lead">I create dynamic worlds through graphics, mathematics and code. From real-time visual effects to
+            immersive audiovisual instruments, my work bridges engineering and artistic expression.</p>
     </div>
-    <dl class="achievements" aria-label="Game development achievements">
-      <div><dt>Mod downloads</dt><dd>8.9M+</dd></div>
-      <div><dt>Avatar Mod 2 downloads</dt><dd>2.8M+</dd></div>
-      <div><dt>Dragon Enchants downloads</dt><dd>4.3M+</dd></div>
-      <div><dt>Years of mod development</dt><dd>9+</dd></div>
+    <dl aria-label="Game development achievements" class="achievements">
+        <div>
+            <dt>Mod downloads</dt>
+            <dd>8.9M+</dd>
+        </div>
+        <div>
+            <dt>Avatar Mod 2 downloads</dt>
+            <dd>2.8M+</dd>
+        </div>
+        <div>
+            <dt>Dragon Enchants downloads</dt>
+            <dd>4.3M+</dd>
+        </div>
+        <div>
+            <dt>Years of mod development</dt>
+            <dd>9+</dd>
+        </div>
     </dl>
-    <section class="showcases" aria-label="Featured work">
-      <article class="showcase">
-        <img class="showcase-media" src="assets/projects/audiovisual-instrument/sound-clouds.webp" alt="Clusters of yellow, pink and blue particles in a violet VR environment" width="868" height="642" fetchpriority="high">
-        <div class="showcase-body">
-          <p class="meta">Featured Work · Honours Research · Unreal Engine&nbsp;5</p>
-          <h2>Sound Clouds</h2>
-          <p>Sculpt sound through colour and motion. A real-time audiovisual instrument built in Unreal Engine 5.</p>
-          <div class="actions">
-            <a class="showcase-primary" href="projects/audiovisual-instrument/index.html" aria-label="View project: Sound Clouds">View project <span aria-hidden="true">→</span></a>
-            <a href="https://www.youtube.com/watch?v=FkL-vK68pas">Watch performance <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="showcase elemental">
-        <video class="showcase-media" id="elemental-preview" aria-label="Flame Stream gameplay preview" muted loop playsinline preload="none" poster="assets/projects/fire/flame-stream.webp">
-          <source src="assets/projects/fire/flame-stream.webm" type="video/webm">
-        </video>
-        <div class="showcase-body">
-          <p class="meta">Shaders &amp; VFX · Avatar: Legend Reforged</p>
-          <h2><a class="showcase-primary" href="#elemental-studies">Elemental Rendering</a></h2>
-          <p>A dissolving flame, a rippling water ring and winding strokes of air in elemental combat.</p>
-          <div class="actions">
-            <a href="projects/fire/index.html">Fire</a>
-            <a href="projects/water/index.html">Water</a>
-            <a href="projects/air/index.html">Wind</a>
-            <button type="button" class="preview-toggle" aria-controls="elemental-preview" hidden>Play preview</button>
-          </div>
-        </div>
-      </article>
+    <section aria-label="Featured work" class="showcases">
+        <article class="showcase">
+            <img alt="Clusters of yellow, pink and blue particles in a violet VR environment" class="showcase-media"
+                 fetchpriority="high" height="642" src="assets/projects/audiovisual-instrument/sound-clouds.webp"
+                 width="868">
+            <div class="showcase-body">
+                <p class="meta">Featured Work · Honours Research · Unreal Engine&nbsp;5</p>
+                <h2>Sound Clouds</h2>
+                <p>Sculpt sound through colour and motion. A real-time audiovisual instrument built in Unreal Engine
+                    5.</p>
+                <div class="actions">
+                    <a aria-label="View project: Sound Clouds" class="showcase-primary"
+                       href="projects/audiovisual-instrument/index.html">View project <span aria-hidden="true">→</span></a>
+                    <a href="https://www.youtube.com/watch?v=FkL-vK68pas">Watch performance <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </article>
+        <article class="showcase elemental">
+            <video aria-label="Flame Stream gameplay preview" class="showcase-media" id="elemental-preview" loop muted
+                   playsinline poster="assets/projects/fire/flame-stream.webp" preload="none">
+                <source src="assets/projects/fire/flame-stream.webm" type="video/webm">
+            </video>
+            <div class="showcase-body">
+                <p class="meta">Shaders &amp; VFX · Avatar: Legend Reforged</p>
+                <h2><a class="showcase-primary" href="#elemental-studies">Elemental Rendering</a></h2>
+                <p>A dissolving flame, a rippling water ring and winding strokes of air in elemental combat.</p>
+                <div class="actions">
+                    <a href="projects/fire/index.html">Fire</a>
+                    <a href="projects/water/index.html">Water</a>
+                    <a href="projects/air/index.html">Wind</a>
+                    <button aria-controls="elemental-preview" class="preview-toggle" hidden type="button">Play preview
+                    </button>
+                </div>
+            </div>
+        </article>
     </section>
-    <section class="work" id="work"><div class="section-heading"><h2>Selected Work</h2></div><section class="group" id="elemental-studies"><h3>Shaders &amp; VFX</h3><ul class="rows"><li><a class="row" style="--swatch:#f6aa80" href="projects/fire/index.html"><span><strong>Procedural Fire</strong><small>Procedural flames and stylised fire effects for dynamic elemental combat.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="row" style="--swatch:#94cce6" href="projects/water/index.html"><span><strong>Stylised Water</strong><small>Real-time water shaders combining procedural motion, transparency and stylised surface lighting.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="row" style="--swatch:#c2d6c0" href="projects/air/index.html"><span><strong>Wind &amp; Atmospheric Effects</strong><small>Stylised wind, vortex and atmospheric effects driven by procedural motion.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section>
-<section class="group"><h3>Rendering &amp; Tools</h3><ul class="rows"><li><a class="row" style="--swatch:#b6b8ed" href="projects/procedural-meshes/index.html"><span><strong>Real-Time Surface Generation</strong><small>GPU-accelerated surface generation using signed distance fields and marching cubes.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="row" style="--swatch:#9ccac7" href="projects/trails/index.html"><span><strong>Procedural Trail System</strong><small>Procedural trail geometry with configurable shapes, curves and lifetime behaviours.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="row" style="--swatch:#d0b1e3" href="projects/glsl-library/index.html"><span><strong>GLSL Shader Framework</strong><small>A reusable collection of shader functions for constructing and composing visual effects.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="row" style="--swatch:#dfbd94" href="projects/uniform-system/index.html"><span><strong>Shader Infrastructure</strong><small>A unified framework for shader configuration, uniform management and runtime material control.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section>
-<section class="group"><h3>Creative Computing &amp; Research</h3><ul class="rows"><li><a class="row" style="--swatch:#e5b3a3" href="projects/image-stylisation/index.html"><span><strong>From Image to Animation</strong><small>Transforming static imagery into animated, stylised 3D scenes.</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="row" style="--swatch:#d1b4ef" href="projects/audiovisual-instrument/index.html"><span><strong>Sound Clouds</strong><small>An immersive musical instrument that transforms colour, motion and spatial interaction into sound.</small></span><span class="arrow" aria-hidden="true">→</span></a></li></ul></section></section>
-    <section class="mods" id="mods"><div class="section-heading"><h2>Game Development</h2><p class="mods-intro">Over nine years of independent game development, reaching more than 8.9 million downloads across my projects. My work spans custom rendering pipelines, physics simulation, procedural effects and novel gameplay systems.</p></div>
-      <ul><li><a href="https://www.curseforge.com/minecraft/mc-mods/avatar-mod-2-out-of-the-iceberg"><span><strong>Avatar Mod 2: Out of the Iceberg</strong><small>Elemental combat and manipulation inspired by Avatar. Over 2.8 million downloads.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
-<li><a href="https://www.curseforge.com/minecraft/mc-mods/arcane-essentials"><span><strong>Arcane Essentials</strong><small>Expanding magical combat through spells, weapons and visual effects.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
-<li><a href="https://www.curseforge.com/minecraft/mc-mods/dragon-enchants"><span><strong>Dragon Enchants</strong><small>Custom enchantments and expanded gameplay mechanics. Over 4.3 million downloads.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
-<li><a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged"><span><strong>Avatar: Legend Reforged</strong><small>An ongoing exploration of physics-driven elemental manipulation and real-time visual effects.</small></span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
-      <p class="mod-org">Source repositories: <a href="https://github.com/MorpheTech">MorpheTech</a> and <a href="https://github.com/Amuzil">Amuzil</a>, with ongoing development transitioning to <a href="https://github.com/GenesisMods">GenesisMods</a>.</p>
-    </section></main>
-  <footer><span>John Atkins</span><div class="actions"><a class="utility" href="about.html#contact">Contact</a><a class="utility" href="https://github.com/FavouriteDragon">GitHub ↗</a><a class="utility" href="mailto:johnmatkins8@gmail.com">johnmatkins8@gmail.com</a></div></footer>
+    <section class="work" id="work">
+        <div class="section-heading"><h2>Selected Work</h2></div>
+        <section class="group" id="elemental-studies"><h3>Shaders &amp; VFX</h3>
+            <ul class="rows">
+                <li><a class="row" href="projects/fire/index.html" style="--swatch:#f6aa80"><span><strong>Procedural Fire</strong><small>Procedural flames and stylised fire effects for dynamic elemental combat.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="projects/water/index.html" style="--swatch:#94cce6"><span><strong>Stylised Water</strong><small>Real-time water shaders combining procedural motion, transparency and stylised surface lighting.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="projects/air/index.html" style="--swatch:#c2d6c0"><span><strong>Wind &amp; Atmospheric Effects</strong><small>Stylised wind, vortex and atmospheric effects driven by procedural motion.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+            </ul>
+        </section>
+        <section class="group"><h3>Rendering &amp; Tools</h3>
+            <ul class="rows">
+                <li><a class="row" href="projects/procedural-meshes/index.html" style="--swatch:#b6b8ed"><span><strong>Real-Time Surface Generation</strong><small>GPU-accelerated surface generation using signed distance fields and marching cubes.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="projects/trails/index.html" style="--swatch:#9ccac7"><span><strong>Procedural Trail System</strong><small>Procedural trail geometry with configurable shapes, curves and lifetime behaviours.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="projects/glsl-library/index.html" style="--swatch:#d0b1e3"><span><strong>GLSL Shader Framework</strong><small>A reusable collection of shader functions for constructing and composing visual effects.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="projects/uniform-system/index.html" style="--swatch:#dfbd94"><span><strong>Shader Infrastructure</strong><small>A unified framework for shader configuration, uniform management and runtime material control.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+            </ul>
+        </section>
+        <section class="group"><h3>Creative Computing &amp; Research</h3>
+            <ul class="rows">
+                <li><a class="row" href="projects/image-stylisation/index.html" style="--swatch:#e5b3a3"><span><strong>From Image to Animation</strong><small>Transforming static imagery into animated, stylised 3D scenes.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+                <li><a class="row" href="projects/audiovisual-instrument/index.html"
+                       style="--swatch:#d1b4ef"><span><strong>Sound Clouds</strong><small>An immersive musical instrument that transforms colour, motion and spatial interaction into sound.</small></span><span
+                        aria-hidden="true" class="arrow">→</span></a></li>
+            </ul>
+        </section>
+    </section>
+    <section class="mods" id="mods">
+        <div class="section-heading"><h2>Game Development</h2>
+            <p class="mods-intro">Over nine years of independent game development, reaching more than 8.9 million
+                downloads across my projects. My work spans custom rendering pipelines, physics simulation, procedural
+                effects and novel gameplay systems.</p></div>
+        <ul>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/avatar-mod-2-out-of-the-iceberg"><span><strong>Avatar Mod 2: Out of the Iceberg</strong><small>Elemental combat and manipulation inspired by Avatar. Over 2.8 million downloads.</small></span><span
+                    aria-hidden="true" class="arrow">↗</span></a></li>
+            <li>
+                <a href="https://www.curseforge.com/minecraft/mc-mods/arcane-essentials"><span><strong>Arcane Essentials</strong><small>Expanding magical combat through spells, weapons and visual effects.</small></span><span
+                        aria-hidden="true" class="arrow">↗</span></a></li>
+            <li>
+                <a href="https://www.curseforge.com/minecraft/mc-mods/dragon-enchants"><span><strong>Dragon Enchants</strong><small>Custom enchantments and expanded gameplay mechanics. Over 4.3 million downloads.</small></span><span
+                        aria-hidden="true" class="arrow">↗</span></a></li>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/avatar-legend-reforged"><span><strong>Avatar: Legend Reforged</strong><small>An ongoing exploration of physics-driven elemental manipulation and real-time visual effects.</small></span><span
+                    aria-hidden="true" class="arrow">↗</span></a></li>
+        </ul>
+        <p class="mod-org">Source repositories: <a href="https://github.com/MorpheTech">MorpheTech</a> and <a
+                href="https://github.com/Amuzil">Amuzil</a>, with ongoing development transitioning to <a
+                href="https://github.com/GenesisMods">GenesisMods</a>.</p>
+    </section>
+</main>
+<footer><span>John Atkins</span>
+    <div class="actions"><a class="utility" href="about.html#contact">Contact</a><a class="utility"
+                                                                                    href="https://github.com/FavouriteDragon">GitHub
+        ↗</a><a class="utility" href="mailto:johnmatkins8@gmail.com">johnmatkins8@gmail.com</a></div>
+</footer>
 </body>
 </html>
