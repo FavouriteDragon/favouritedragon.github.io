@@ -1,33 +1,57 @@
 const hero = document.querySelector(".study-hero");
 
-const heroImage = hero.querySelector("img");// Your code
-const heroCaption = hero.querySelector("figcaption");// Your code
+const heroImage = hero.querySelector("img");
+const heroCaption = hero.querySelector("figcaption");
+
+const stages = [
+    {
+        id: "samples",
+        label: "Surface Samples",
+        alt: "Samples",
+        caption: "Samples Graphic"
+    },
+    {
+        id: "crossings",
+        label: "Edge Crossings",
+        alt: "Crossings",
+        caption: "Crossings Graphic"
+    },  
+    {
+        id: "wire",
+        label: "Wire Mesh",
+        alt: "Wire",
+        caption: "Triangle Mesh Graphic"
+    },
+    {
+        id: "normals",
+        label: "Surface Normals",
+        alt: "Normals",
+        caption: "Normals Graphic"
+    }
+];
 
 
-function setStage(source, alt, caption) {
+function setStage(stage) {
+    const source = `../../assets/projects/procedural-meshes/${stage.id}.svg`;
     heroImage.src = source;
-    heroImage.alt = alt;
-    heroCaption.textContent = caption;
+    heroImage.alt = stage.alt;
+    heroCaption.textContent = stage.caption;
 }
 
-console.log(heroImage);
-console.log(heroImage.src);
-console.log(heroCaption);
 
-const crossingsButton = document.querySelector("#crossings-button");
-crossingsButton.addEventListener("click", () => {
-setStage("../../assets/projects/procedural-meshes/crossings.svg", "Crossings", "Crossings Graphic");
-})
+const controls = document.querySelector("#stage-controls");
+for (const stage of stages) {
+    const selector = `#${stage.id}-button`;
+    const button = document.createElement("button");
+    button.id = selector;
+    button.textContent = stage.label;
+    button.type = "button";
 
-const wireButton = document.querySelector("#wire-button");
-wireButton.addEventListener("click", () => {
-    setStage("../../assets/projects/procedural-meshes/wire.svg", "Wire", "Triangle Mesh Graphic");
-})
-const samplesButton = document.querySelector("#samples-button");
-samplesButton.addEventListener("click", () => {
-    setStage("../../assets/projects/procedural-meshes/samples.svg", "Samples", "Samples Graphic");
-})
-const normalsButton = document.querySelector("#normals-button");
-normalsButton.addEventListener("click", () => {
-    setStage("../../assets/projects/procedural-meshes/normals.svg", "Normals", "Normals Graphic");
-})
+    console.log(`Registering ${stage.id}`);
+    button.addEventListener("click", () => {
+        setStage(stage);
+    });
+    controls.appendChild(button);
+}
+console.log("Registered all buttons");
+
