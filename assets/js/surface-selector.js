@@ -15,7 +15,7 @@ const stages = [
         label: "Edge Crossings",
         alt: "Crossings",
         caption: "Crossings Graphic"
-    },  
+    },
     {
         id: "wire",
         label: "Wire Mesh",
@@ -30,9 +30,13 @@ const stages = [
     }
 ];
 
+let currentStage = null;
 
 function setStage(stage) {
+    currentStage = stage;
+
     const source = `../../assets/projects/procedural-meshes/${stage.id}.svg`;
+
     heroImage.src = source;
     heroImage.alt = stage.alt;
     heroCaption.textContent = stage.caption;
@@ -40,18 +44,17 @@ function setStage(stage) {
 
 
 const controls = document.querySelector("#stage-controls");
+
 for (const stage of stages) {
-    const selector = `#${stage.id}-button`;
+
     const button = document.createElement("button");
-    button.id = selector;
+    button.id = `${stage.id}-button`;
     button.textContent = stage.label;
     button.type = "button";
 
-    console.log(`Registering ${stage.id}`);
     button.addEventListener("click", () => {
         setStage(stage);
     });
     controls.appendChild(button);
 }
-console.log("Registered all buttons");
 
