@@ -55,7 +55,7 @@ for (const stage of stages) {
     button.addEventListener("click", () => {
         setStage(stage);
 
-        for (const btn of controls.querySelectorAll("button")) {
+        for (const btn of controls.children) {
             const active = btn.id === `${currentStage?.id}-button`;
             btn.classList.toggle("active", active);
             btn.setAttribute("aria-pressed", String(active));
