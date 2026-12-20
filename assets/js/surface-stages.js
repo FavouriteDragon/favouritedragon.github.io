@@ -24,3 +24,7 @@ export const stages = [
         caption: "Normals Graphic"
     }
 ];
+
+export function getStageSource(stage) {
+    return `../../assets/projects/procedural-meshes/${stage.id}.svg`;
+}

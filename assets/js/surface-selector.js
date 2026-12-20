@@ -3,16 +3,14 @@ const hero = document.querySelector(".study-hero");
 const heroImage = hero.querySelector("img");
 const heroCaption = hero.querySelector("figcaption");
 
-import { stages } from "./surface-stages.js";
+import { stages, getStageSource } from "./surface-stages.js";
 
 let currentStage = null;
 
 function setStage(stage) {
     currentStage = stage;
 
-    const source = `../../assets/projects/procedural-meshes/${stage.id}.svg`;
-
-    heroImage.src = source;
+    heroImage.src = getStageSource(stage);
     heroImage.alt = stage.alt;
     heroCaption.textContent = stage.caption;
     updateButtons();
