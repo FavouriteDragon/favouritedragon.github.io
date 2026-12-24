@@ -1,4 +1,4 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js";
+import * as THREE from "three";
 
 const canvas = document.querySelector("#viewport");
 
@@ -21,12 +21,13 @@ const camera = new THREE.OrthographicCamera(
 );
 camera.position.z = 1;
 
-const geometry = new THREE.PlaneGeometry(2, 2);
+const geometry = new THREE.BoxGeometry(0.5, 0.5, 0.5);
 const material = new THREE.MeshBasicMaterial({
     color: 0x66ddff
 });
-const plane = new THREE.Mesh(geometry, material);
-
-scene.add(plane);
+const cube = new THREE.Mesh(geometry, material);
+cube.rotation.x = Math.PI / 4;
+cube.rotation.y = Math.PI / 4;
+scene.add(cube);
 // plane.scale.x = 2;
 renderer.render(scene, camera);
