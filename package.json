@@ -1,0 +1,27 @@
+{
+  "name": "favouritedragon.github.io",
+  "version": "1.0.0",
+  "description": "Personal Portfolio --- Rendering, Technical Art and Creative Computing.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FavouriteDragon/favouritedragon.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/FavouriteDragon/favouritedragon.github.io/issues"
+  },
+  "homepage": "https://github.com/FavouriteDragon/favouritedragon.github.io#readme",
+  "dependencies": {
+    "three": "^0.179.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.179.0"
+  }
+}
