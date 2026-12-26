@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const canvas = document.querySelector("#viewport");
 
@@ -33,13 +34,13 @@ camera.lookAt(0, 0, 0);
 camera.zoom = 0.5;
 camera.updateProjectionMatrix();
 
-window.addEventListener("wheel", (event) => {
-    camera.zoom -= event.deltaY * 0.001;
-    camera.zoom = Math.max(0.1, Math.min(camera.zoom, 10));
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.render(scene, camera);
-});
+const controls = new OrbitControls(camera, renderer.domElement);
+
+controls.target.set(0, 0, 0);
+controls.minZoom = 0.1;
+controls.maxZoom = 10;
+
+controls.update();
 
 window.addEventListener("resize", () => {
     const aspect = window.innerWidth / window.innerHeight
@@ -48,6 +49,10 @@ window.addEventListener("resize", () => {
     camera.updateProjectionMatrix();
 
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.render(scene, camera);
+});
+
+controls.addEventListener("change", () => {
     renderer.render(scene, camera);
 });
 
