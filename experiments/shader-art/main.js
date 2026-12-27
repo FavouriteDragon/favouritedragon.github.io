@@ -1,8 +1,13 @@
 import * as THREE from "three";
 import {autoResize, setupCamera, setupControls} from "./lib/camera.js";
 import {setupRenderer} from "./lib/renderer.js";
-import {basicUVVertex} from "./shaders/vertex.js";
-import {basicUVColour} from "./shaders/fragment.js";
+
+const loader = new THREE.FileLoader();
+loader.setPath("./shaders/");
+
+const basicUVVertex = await loader.loadAsync("vertex/basicUV.vsh");
+const basicUVColour = await loader.loadAsync("fragment/basicUV.fsh");
+
 
 const canvas = document.querySelector("#viewport");
 
