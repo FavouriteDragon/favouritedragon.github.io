@@ -1,5 +1,6 @@
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import * as THREE from "three";
+import {resizeRenderer} from "./renderer.js";
 
 export function setupCamera() {
     const aspect = window.innerWidth / window.innerHeight;
@@ -45,8 +46,7 @@ export function autoResize(camera, renderer, render) {
         camera.right = aspect;
         camera.updateProjectionMatrix();
 
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        resizeRenderer(renderer);
         render();
     });
 }

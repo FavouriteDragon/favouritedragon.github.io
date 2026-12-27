@@ -12,7 +12,7 @@ const camera = setupCamera();
 const controls = setupControls(camera, renderer);
 
 autoResize(camera, renderer, render);
-renderTick();
+controls.addEventListener("change", render);
 
 
 const geometry = new THREE.BoxGeometry(1, 1, 1);
@@ -26,12 +26,6 @@ scene.add(cube);
 render();
 
 
-export function render() {
+function render() {
     renderer.render(scene, camera);
-}
-
-function renderTick() {
-    controls.addEventListener("change", () => {
-        render();
-    });
 }
