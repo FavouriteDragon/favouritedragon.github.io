@@ -35,6 +35,10 @@ Leave `.idea/` and `*.iml` untracked for this site. They describe local IntelliJ
 
 After reviewing the content and committing the intended site files, push to `main`. In the repository settings, open **Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. The empty `.nojekyll` file enables direct static serving. Check the home page, a nested project URL, the résumé and a missing URL after deployment. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
+## Creative Forge
+
+The [art ideas checklist](experiments/ART_IDEAS.md) starts with an interactive point-cloud flower and collects ideas for future scenes, simulations and music.
+
 ## Later
 
 - Configure the chosen custom domain and HTTPS when the domain is ready.
