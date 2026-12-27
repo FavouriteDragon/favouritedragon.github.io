@@ -1,11 +1,8 @@
 import * as THREE from "three";
 
-export function loadShaders(fragmentName, vertexName) {
+export function loadShaders(fragmentName, vertexName = fragmentName) {
     const loader = new THREE.FileLoader();
     loader.setPath(getShaderSource());
-
-    if (vertexName === undefined)
-        vertexName = fragmentName;
 
     return Promise.all([
         loader.loadAsync("fragment/" + fragmentName + ".fsh"),
