@@ -1,12 +1,9 @@
 import * as THREE from "three";
 import {autoResize, setupCamera, setupControls} from "./lib/camera.js";
 import {setupRenderer} from "./lib/renderer.js";
+import {loadShaders} from "./lib/shader.js";
 
-const loader = new THREE.FileLoader();
-
-
-const shaders = await loadShaders();
-const [basicUVVertex, basicUVColour] = shaders;
+const [basicUVColour, basicUVVertex] = await loadShaders("basicUV");
 
 const canvas = document.querySelector("#viewport");
 
@@ -21,8 +18,8 @@ controls.addEventListener("change", render);
 
 const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.ShaderMaterial({
-    vertexShader: basicUVVertex,
-    fragmentShader: basicUVColour
+    fragmentShader: basicUVColour,
+    vertexShader: basicUVVertex
 });
 
 const cube = new THREE.Mesh(geometry, material);
@@ -32,12 +29,4 @@ render();
 
 function render() {
     renderer.render(scene, camera);
-}
-
-function loadShaders() {
-    loader.setPath("./shaders/");
-    return Promise.all([
-        loader.loadAsync("vertex/basicUV.vsh"),
-        loader.loadAsync("fragment/basicUV.fsh")
-    ])
 }
