@@ -1,5 +1,5 @@
 
-export const basicOutline = `
+export const basicUVVertex = `
     varying vec2 vUv;
 
     void main() {

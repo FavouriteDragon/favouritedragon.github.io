@@ -27,7 +27,7 @@ export function setupCamera() {
     return camera;
 }
 
-export function setupControls(camera, renderer, scene) {
+export function setupControls(camera, renderer) {
     const controls = new OrbitControls(camera, renderer.domElement);
 
     controls.target.set(0, 0, 0);
@@ -35,13 +35,10 @@ export function setupControls(camera, renderer, scene) {
     controls.maxZoom = 10;
 
     controls.update();
-
-    autoResize(camera, renderer, scene);
-
     return controls;
 }
 
-function autoResize(camera, renderer, scene) {
+export function autoResize(camera, renderer, render) {
     window.addEventListener("resize", () => {
         const aspect = window.innerWidth / window.innerHeight
         camera.left = -aspect;
@@ -49,6 +46,7 @@ function autoResize(camera, renderer, scene) {
         camera.updateProjectionMatrix();
 
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.render(scene, camera);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        render();
     });
 }

@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import {setupCamera, setupControls} from "./lib/camera.js";
+import {autoResize, setupCamera, setupControls} from "./lib/camera.js";
 import {setupRenderer} from "./lib/renderer.js";
-import {basicOutline} from "./shaders/vertex.js";
+import {basicUVVertex} from "./shaders/vertex.js";
 import {basicUVColour} from "./shaders/fragment.js";
 
 const canvas = document.querySelector("#viewport");
@@ -9,19 +9,29 @@ const canvas = document.querySelector("#viewport");
 const renderer = setupRenderer(canvas);
 const scene = new THREE.Scene();
 const camera = setupCamera();
-const controls = setupControls(camera, renderer, scene);
+const controls = setupControls(camera, renderer);
 
-controls.addEventListener("change", () => {
-    renderer.render(scene, camera);
-});
+autoResize(camera, renderer, render);
+renderTick();
+
 
 const geometry = new THREE.BoxGeometry(1, 1, 1);
 const material = new THREE.ShaderMaterial({
-    vertexShader: basicOutline,
+    vertexShader: basicUVVertex,
     fragmentShader: basicUVColour
 });
 
 const cube = new THREE.Mesh(geometry, material);
 scene.add(cube);
-// plane.scale.x = 2;
-renderer.render(scene, camera);
+render();
+
+
+export function render() {
+    renderer.render(scene, camera);
+}
+
+function renderTick() {
+    controls.addEventListener("change", () => {
+        render();
+    });
+}
