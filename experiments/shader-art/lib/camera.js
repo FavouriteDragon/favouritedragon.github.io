@@ -1,7 +1,7 @@
-import {OrbitControls} from "three/examples/jsm/controls/OrbitControls";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import * as THREE from "three";
 
-function setupCamera() {
+export function setupCamera() {
     const aspect = window.innerWidth / window.innerHeight;
 
     const camera = new THREE.OrthographicCamera(
@@ -24,6 +24,10 @@ function setupCamera() {
     camera.zoom = 0.5;
     camera.updateProjectionMatrix();
 
+    return camera;
+}
+
+export function setupControls(camera, renderer) {
     const controls = new OrbitControls(camera, renderer.domElement);
 
     controls.target.set(0, 0, 0);
@@ -31,4 +35,5 @@ function setupCamera() {
     controls.maxZoom = 10;
 
     controls.update();
+    return controls;
 }

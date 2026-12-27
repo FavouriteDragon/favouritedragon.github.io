@@ -1,7 +1,6 @@
 import * as THREE from "three";
-
-function setupRenderer() {
-    const renderer = THREE.WebGLRenderer({
+export function setupRenderer(canvas) {
+    const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
         antialias: true
     });
