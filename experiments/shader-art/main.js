@@ -3,11 +3,10 @@ import {autoResize, setupCamera, setupControls} from "./lib/camera.js";
 import {setupRenderer} from "./lib/renderer.js";
 
 const loader = new THREE.FileLoader();
-loader.setPath("./shaders/");
 
-const basicUVVertex = await loader.loadAsync("vertex/basicUV.vsh");
-const basicUVColour = await loader.loadAsync("fragment/basicUV.fsh");
 
+const shaders = await loadShaders();
+const [basicUVVertex, basicUVColour] = shaders;
 
 const canvas = document.querySelector("#viewport");
 
@@ -33,4 +32,12 @@ render();
 
 function render() {
     renderer.render(scene, camera);
+}
+
+function loadShaders() {
+    loader.setPath("./shaders/");
+    return Promise.all([
+        loader.loadAsync("vertex/basicUV.vsh"),
+        loader.loadAsync("fragment/basicUV.fsh")
+    ])
 }
