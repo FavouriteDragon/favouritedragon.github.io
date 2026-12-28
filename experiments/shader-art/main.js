@@ -23,6 +23,7 @@ const petal = {
         const width = Math.sin(t * Math.PI);
         return (u - 0.5) * width
     },
+    yVertex: (u, v) =>  v * 2,
     zVertex: (u, v) => {
         const amplitude = 0.075;
         const frequency = 2;
@@ -49,8 +50,20 @@ const material = new THREE.ShaderMaterial({
     wireframe: true,
 });
 
-const plane = new THREE.Mesh(geometry, material);
-scene.add(plane);
+const flower = new THREE.Group();
+const petalCount = 7;
+
+for (let i = 0; i < petalCount; i++) {
+    const petalMesh = new THREE.Mesh(geometry, material);
+
+    const angle = Math.PI * 2 / petalCount * i;
+
+    petalMesh.rotation.z = angle;
+
+    flower.add(petalMesh);
+}
+
+scene.add(flower);
 render();
 
 
