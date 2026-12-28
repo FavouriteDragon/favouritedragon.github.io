@@ -18,19 +18,29 @@ controls.addEventListener("change", render);
 
 
 const petal = {
-    xVertex: (u, v) => (u - 0.5) * Math.sin(v * Math.PI),
+    xVertex: (u, v) => {
+        const t = Math.pow(v, 1.75);
+        const width = Math.sin(t * Math.PI);
+        return (u - 0.5) * width
+    },
     zVertex: (u, v) => {
+        const amplitude = 0.075;
+        const frequency = 2;
+
+        const ripple = Math.sin(v * Math.PI * 2 * frequency - u) * amplitude;
+
         const falloff = Math.sin(v * Math.PI);
         const longitudinalCurve = 0.25;
 
         const x = u * 2 - 1;
+        const edgeMask = Math.pow(Math.abs(x), 4);
         const transverseCurve = x * x * 0.25;
 
-        return (longitudinalCurve + transverseCurve) * falloff;
+        return (longitudinalCurve + ripple * edgeMask + transverseCurve ) * falloff;
     }
 };
 
-const geometry = createSurface(16, 32, petal);
+const geometry = createSurface(32, 64, petal);
 const material = new THREE.ShaderMaterial({
     fragmentShader: basicUVColour,
     vertexShader: basicUVVertex,
