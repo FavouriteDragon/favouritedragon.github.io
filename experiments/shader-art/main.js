@@ -12,10 +12,6 @@ const scene = new THREE.Scene();
 const camera = setupCamera();
 const controls = setupControls(camera, renderer);
 
-console.log(THREE.ShaderChunk);
-console.log(THREE.ShaderChunk.colorspace_fragment);
-console.log(THREE.ShaderChunk.common);
-
 autoResize(camera, renderer, render);
 controls.addEventListener("change", render);
 
@@ -27,7 +23,9 @@ const material = new THREE.ShaderMaterial({
 });
 
 const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
+const otherGeom = new THREE.CylinderGeometry(0.5, 0.5, 2);
+const mesh = new THREE.Mesh(otherGeom, material);
+scene.add(mesh);
 render();
 
 
