@@ -17,10 +17,12 @@ autoResize(camera, renderer, render);
 controls.addEventListener("change", render);
 
 
-const geometry = createSurface(16, 16,
-    (u, v) => (u - 0.5) * Math.sin(v * Math.PI),
-    (u, v) => v * 2 - 1,
-    (u, v) => Math.sin(v * Math.PI) * 0.5);
+const petal = {
+    xVertex: (u, v) => (u - 0.5) * Math.sin(v * Math.PI),
+    zVertex: (u, v) => Math.sin(v * Math.PI) * 0.5
+};
+
+const geometry = createSurface(16, 32, petal);
 const material = new THREE.ShaderMaterial({
     fragmentShader: basicUVColour,
     vertexShader: basicUVVertex,

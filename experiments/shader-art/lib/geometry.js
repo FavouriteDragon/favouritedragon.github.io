@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 
 export function createSurface(widthSegments, heightSegments,
-                              xVertex = (u, v) => u * 2 - 1,
-                              yVertex = (u, v) => v * 2 - 1,
-                              zVertex = (u, v) => 0,) {
+                              {
+                                  xVertex = (u, v) => u * 2 - 1,
+                                  yVertex = (u, v) => v * 2 - 1,
+                                  zVertex = (u, v) => 0
+                              } = {},
+                              ) {
     const geometry = new THREE.BufferGeometry();
     const vertexCount = (widthSegments + 1) * (heightSegments + 1);
     const vertices = new Float32Array(vertexCount * 3);
