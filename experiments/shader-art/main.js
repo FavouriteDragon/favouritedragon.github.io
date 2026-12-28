@@ -19,7 +19,15 @@ controls.addEventListener("change", render);
 
 const petal = {
     xVertex: (u, v) => (u - 0.5) * Math.sin(v * Math.PI),
-    zVertex: (u, v) => Math.sin(v * Math.PI) * 0.5
+    zVertex: (u, v) => {
+        const falloff = Math.sin(v * Math.PI);
+        const longitudinalCurve = 0.25;
+
+        const x = u * 2 - 1;
+        const transverseCurve = x * x * 0.25;
+
+        return (longitudinalCurve + transverseCurve) * falloff;
+    }
 };
 
 const geometry = createSurface(16, 32, petal);
