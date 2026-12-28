@@ -26,8 +26,9 @@ const petal = {
     zVertex: (u, v) => {
         const amplitude = 0.075;
         const frequency = 2;
+        const phaseOffset = 1.0;
 
-        const ripple = Math.sin(v * Math.PI * 2 * frequency - u) * amplitude;
+        const ripple = Math.sin(v * Math.PI * 2 * frequency - u * phaseOffset) * amplitude;
 
         const falloff = Math.sin(v * Math.PI);
         const longitudinalCurve = 0.25;
@@ -35,8 +36,9 @@ const petal = {
         const x = u * 2 - 1;
         const edgeMask = Math.pow(Math.abs(x), 4);
         const transverseCurve = x * x * 0.25;
+        const tipCurl = -Math.pow(v, 4) * 0.1;
 
-        return (longitudinalCurve + ripple * edgeMask + transverseCurve ) * falloff;
+        return (longitudinalCurve + ripple * edgeMask + transverseCurve) * falloff + tipCurl;
     }
 };
 
