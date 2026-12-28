@@ -2,6 +2,7 @@ import * as THREE from "three";
 import {autoResize, setupCamera, setupControls} from "./lib/camera.js";
 import {setupRenderer} from "./lib/renderer.js";
 import {loadShaders} from "./lib/shader.js";
+import {createPlane} from "./lib/geometry.js";
 
 const [basicUVColour, basicUVVertex] = await loadShaders("basicUV");
 
@@ -16,16 +17,15 @@ autoResize(camera, renderer, render);
 controls.addEventListener("change", render);
 
 
-const geometry = new THREE.BoxGeometry(1, 1, 1);
+const geometry = createPlane(6, 6);
 const material = new THREE.ShaderMaterial({
     fragmentShader: basicUVColour,
-    vertexShader: basicUVVertex
+    vertexShader: basicUVVertex,
+    wireframe: true,
 });
 
-const cube = new THREE.Mesh(geometry, material);
-const otherGeom = new THREE.CylinderGeometry(0.5, 0.5, 2);
-const mesh = new THREE.Mesh(otherGeom, material);
-scene.add(mesh);
+const plane = new THREE.Mesh(geometry, material);
+scene.add(plane);
 render();
 
 
