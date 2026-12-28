@@ -1,4 +1,5 @@
 #include <colour>
+#include <maths>
 
 varying vec2 vUv;
 

@@ -5,7 +5,7 @@ const loader = new THREE.FileLoader();
 const shaderPath = new URL("../shaders/", import.meta.url);
 loader.setPath(shaderPath.href);
 
-const includes = ["colour"]
+const includes = ["colour", "maths"]
 await registerIncludes(includes);
 
 async function registerInclude(name) {
@@ -13,12 +13,7 @@ async function registerInclude(name) {
     THREE.ShaderChunk[name] = await loader.loadAsync("include/" + name + ".glsl");
 }
 function registerIncludes(names) {
-    const promises = [];
-    for (const name of names) {
-        let promise = registerInclude(name);
-        promises.push(promise);
-    }
-    return Promise.all(promises);
+    return Promise.all(names.map(registerInclude));
 }
 
 export function loadShaders(fragmentName, vertexName = fragmentName) {
