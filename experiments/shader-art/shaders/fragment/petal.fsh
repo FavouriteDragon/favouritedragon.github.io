@@ -2,6 +2,8 @@
 #include <maths>
 varying vec2 vUv;
 
+float PI = 3.14159265;
+
 void main() {
     float t = vUv.y;
 
@@ -18,6 +20,13 @@ void main() {
 
     colour += edgeColour * edgeMask;
 
+    float veinCount = 7.0;
+    float veinSharpness = 128.0;
+
+    float veins = abs(sin(vUv.x * PI * veinCount));
+    float veinMask = pow(veins, veinSharpness);
+    vec3 veinColour = vec3(0.8, 0.9, 1.0);
+    colour += vec3(1.0) * veinMask * 0.5;
     gl_FragColor = vec4(colour, 1.0);
 
     #include <colorspace_fragment>
