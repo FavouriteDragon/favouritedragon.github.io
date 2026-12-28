@@ -12,6 +12,10 @@ const scene = new THREE.Scene();
 const camera = setupCamera();
 const controls = setupControls(camera, renderer);
 
+console.log(THREE.ShaderChunk);
+console.log(THREE.ShaderChunk.colorspace_fragment);
+console.log(THREE.ShaderChunk.common);
+
 autoResize(camera, renderer, render);
 controls.addEventListener("change", render);
 
