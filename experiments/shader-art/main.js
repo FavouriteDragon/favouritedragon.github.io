@@ -3,8 +3,9 @@ import {autoResize, setupCamera, setupControls} from "./lib/camera.js";
 import {setupRenderer} from "./lib/renderer.js";
 import {loadShaders} from "./lib/shader.js";
 import {createSurface} from "./lib/geometry.js";
+import {makePetalLayer} from "./lib/flower.js";
 
-const [basicUVColour, basicUVVertex] = await loadShaders("basicUV");
+const [basicUVColour, basicUVVertex] = await loadShaders("petal", "basicUV");
 
 const canvas = document.querySelector("#viewport");
 
@@ -36,7 +37,7 @@ const petal = {
 
         const x = u * 2 - 1;
         const edgeMask = Math.pow(Math.abs(x), 4);
-        const transverseCurve = x * x * 0.25;
+        const transverseCurve = x * x * 0.1;
         const tipCurl = -Math.pow(v, 4) * 0.4;
 
         return (longitudinalCurve + ripple * edgeMask + transverseCurve) * falloff + tipCurl;
@@ -52,16 +53,18 @@ const material = new THREE.ShaderMaterial({
 });
 
 const flower = new THREE.Group();
-const petalCount = 7;
+const outerLayer = makePetalLayer(geometry, material);
 
-for (let i = 0; i < petalCount; i++) {
-    const petalMesh = new THREE.Mesh(geometry, material);
-    const angle = THREE.MathUtils.degToRad(360) / petalCount * i;
-    const tilt = THREE.MathUtils.degToRad(20 + 15 * (i % 2));
-    petalMesh.rotateZ(angle);
-    petalMesh.rotateX(tilt);
-    flower.add(petalMesh);
-}
+const innerLayer = makePetalLayer(geometry, material, {
+    petalCount: 6,
+    tilt: 40 ,
+    tiltVariance: 10,
+    rotationOffset: 90,
+    scale: 0.75
+});
+
+flower.add(outerLayer);
+flower.add(innerLayer);
 
 scene.add(flower);
 render();
