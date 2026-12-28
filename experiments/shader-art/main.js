@@ -2,7 +2,7 @@ import * as THREE from "three";
 import {autoResize, setupCamera, setupControls} from "./lib/camera.js";
 import {setupRenderer} from "./lib/renderer.js";
 import {loadShaders} from "./lib/shader.js";
-import {createPlane} from "./lib/geometry.js";
+import {createSurface} from "./lib/geometry.js";
 
 const [basicUVColour, basicUVVertex] = await loadShaders("basicUV");
 
@@ -17,7 +17,10 @@ autoResize(camera, renderer, render);
 controls.addEventListener("change", render);
 
 
-const geometry = createPlane(6, 6);
+const geometry = createSurface(16, 16,
+    (u, v) => (u - 0.5) * Math.sin(v * Math.PI),
+    (u, v) => v * 2 - 1,
+    (u, v) => Math.sin(v * Math.PI) * 0.5);
 const material = new THREE.ShaderMaterial({
     fragmentShader: basicUVColour,
     vertexShader: basicUVVertex,

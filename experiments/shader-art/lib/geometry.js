@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 
-export function createPlane(widthSegments, heightSegments) {
+export function createSurface(widthSegments, heightSegments,
+                              xVertex = (u, v) => u * 2 - 1,
+                              yVertex = (u, v) => v * 2 - 1,
+                              zVertex = (u, v) => 0,) {
     const geometry = new THREE.BufferGeometry();
     const vertexCount = (widthSegments + 1) * (heightSegments + 1);
     const vertices = new Float32Array(vertexCount * 3);
@@ -19,12 +22,13 @@ export function createPlane(widthSegments, heightSegments) {
             const u = x / widthSegments;
             const v = 1 - y / heightSegments;
 
-            const posX = u * 2 - 1;
-            const posY = v * 2 - 1;
+            const posX = xVertex(u, v);
+            const posY = yVertex(u, v);
+            const posZ = zVertex(u, v);
 
             vertices[index * 3] = posX;
             vertices[index * 3 + 1] = posY;
-            vertices[index * 3 + 2] = 0;
+            vertices[index * 3 + 2] = posZ;
 
             uvs[index * 2] = u;
             uvs[index * 2 + 1] = v;
