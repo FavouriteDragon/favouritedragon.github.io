@@ -12,8 +12,9 @@ void main() {
     vec3 colour = mix(base, middle, smoothstep(0.0, 0.45, t));
     vec3 edgeColour = vec3(0.35, 0.90, 1.0);
     colour = mix(colour, tip, smoothstep(0.45, 1.0, t));
+
     float x = abs((vUv.x - 0.5) * 2.0);
-    float edgeMask = smoothstep(0.8, 1.0, x);
+    float edgeMask = pow(x, 8.0);
 
     colour += edgeColour * edgeMask;
 
